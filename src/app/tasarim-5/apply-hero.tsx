@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FormType } from "@/content/forms";
+import { En } from "./en";
 import { NotebookForm } from "./notebook-form";
 import { dots, display, sticker } from "./ui";
 
@@ -38,11 +39,26 @@ export function ApplyHero({
     return () => window.clearTimeout(id);
   }, [closing]);
 
-  function open(type: FormType, el: HTMLButtonElement) {
+  function open(type: FormType, el: HTMLButtonElement | null) {
     lastTrigger.current = el;
     setClosing(false);
     setChoice(type);
   }
+
+  // Sayfadaki başka bölümlerden (ör. bilgi bölümü, blog yazısı) form açma isteği.
+  useEffect(() => {
+    const isType = (v: unknown): v is FormType => v === "brand" || v === "creator";
+    function onOpen(e: Event) {
+      const type = (e as CustomEvent).detail;
+      if (isType(type)) open(type, null);
+    }
+    window.addEventListener("open-application", onOpen);
+    const fromHash = window.location.hash.replace("#basvuru-", "");
+    if (window.location.hash.startsWith("#basvuru-") && isType(fromHash)) {
+      window.setTimeout(() => open(fromHash, null), 0);
+    }
+    return () => window.removeEventListener("open-application", onOpen);
+  }, []);
 
   const locked = choice !== null;
 
@@ -101,7 +117,7 @@ export function ApplyHero({
         <h1
           className={`${display} ${sticker} bg-[#FFFFFF] px-4 py-4 text-[clamp(1.6rem,4.4vw,3.4rem)] leading-[1.05] shadow-[7px_7px_0_#010101]`}
         >
-          {titleStart}{" "}
+          <En>{titleStart}</En>{" "}
           <span className="bg-[#25F4EE] px-2 [box-decoration-break:clone]">
             {titleEnd}
           </span>

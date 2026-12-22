@@ -1,15 +1,15 @@
 import { anton, spaceMono } from "../fonts";
-import { blog, brand, faq, footer, hero } from "@/content/site";
+import Link from "next/link";
+import { blog, faq, hero, roles } from "@/content/site";
 import { ApplyHero } from "./apply-hero";
-import { darkDots, display, sticker, stickerHover } from "./ui";
+import { SiteFooter, SiteHeader } from "./chrome";
+import { En } from "./en";
+import { FaqArt } from "./faq-art";
+import { PostCard } from "./post-card";
+import { RoleExplainer } from "./role-explainer";
+import { darkDots, display, sticker } from "./ui";
 
 export const metadata = { title: "Tasarım 5 — İki kapı + çıkartma, sert palet" };
-
-const tagColor: Record<string, string> = {
-  "Marka rehberi": "bg-[#FE2C55]",
-  "Creator rehberi": "bg-[#25F4EE]",
-  "Canlı satış rehberi": "bg-[#FFFFFF]",
-};
 
 export default function SertPalet() {
   return (
@@ -17,27 +17,7 @@ export default function SertPalet() {
       className={`${anton.variable} ${spaceMono.variable} min-h-screen bg-[#010101] text-[#FFFFFF]`}
     >
       <section className="flex min-h-[100svh] flex-col [--sh:#010101]">
-        <header className="flex items-center justify-between border-b-2 border-[#FFFFFF]/30 bg-[#010101] px-5 py-3">
-          <span
-            className={`${display} ${sticker} -rotate-2 bg-[#25F4EE] px-3 py-1 text-lg shadow-[3px_3px_0_#FE2C55]`}
-          >
-            {brand}
-          </span>
-          <nav className="flex gap-3 text-sm font-medium">
-            <a
-              href="#blog"
-              className="rounded-full border-2 border-[#FFFFFF] px-3 py-1 hover:bg-[#FE2C55] hover:text-[#010101] focus-visible:bg-[#FE2C55] focus-visible:text-[#010101] focus-visible:outline-none"
-            >
-              Blog
-            </a>
-            <a
-              href="#sss"
-              className="rounded-full border-2 border-[#FFFFFF] px-3 py-1 hover:bg-[#FE2C55] hover:text-[#010101] focus-visible:bg-[#FE2C55] focus-visible:text-[#010101] focus-visible:outline-none"
-            >
-              Sık sorulanlar
-            </a>
-          </nav>
-        </header>
+        <SiteHeader />
 
         <ApplyHero
           titleStart={hero.titleStart}
@@ -48,40 +28,29 @@ export default function SertPalet() {
         />
       </section>
 
-      <main className={`border-t-2 border-[#FFFFFF]/30 [--sh:#FE2C55] ${darkDots}`}>
+      <main className={`overflow-x-clip border-t-2 border-[#FFFFFF]/30 [--sh:#FE2C55] ${darkDots}`}>
         <div className="mx-auto max-w-6xl px-5">
-          <section id="blog" className="py-16">
+          <section id="nedir" className="py-16">
+            <RoleExplainer roles={roles} />
+          </section>
+
+          <section id="blog" className="border-t-2 border-[#FFFFFF]/30 py-16">
             <h2
               className={`${display} ${sticker} mb-10 inline-block -rotate-1 bg-[#FE2C55] px-4 py-1 text-4xl shadow-[5px_5px_0_#FFFFFF] md:text-5xl`}
             >
-              {blog.title}
+              <En>{blog.title}</En>
             </h2>
             <div className="grid gap-7 md:grid-cols-3">
               {blog.posts.map((post, i) => (
-                <article
-                  key={post.title}
-                  className={`${sticker} ${stickerHover} bg-[#FFFFFF] p-5 ${
-                    ["-rotate-1", "rotate-1", "-rotate-2"][i]
-                  } ${["[--sh:#FE2C55]", "[--sh:#25F4EE]", "[--sh:#FFFFFF]"][i]}`}
-                >
-                  <span
-                    className={`inline-block rounded-full border-2 border-[#010101] px-3 py-0.5 text-xs font-bold ${tagColor[post.tag]}`}
-                  >
-                    {post.tag}
-                  </span>
-                  <h3 className="mt-3 text-lg leading-snug font-bold">
-                    {post.title}
-                  </h3>
-                  <p className="mt-2 text-sm">{post.text}</p>
-                </article>
+                <PostCard key={post.slug} post={post} index={i} />
               ))}
             </div>
-            <a
-              href="#"
+            <Link
+              href="/tasarim-5/blog"
               className="mt-8 inline-block font-bold underline decoration-[#25F4EE] decoration-4 underline-offset-4 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#25F4EE]"
             >
               {blog.all}
-            </a>
+            </Link>
           </section>
 
           <section id="sss" className="pb-20">
@@ -90,7 +59,8 @@ export default function SertPalet() {
             >
               {faq.title}
             </h2>
-            <div className="grid max-w-3xl gap-4">
+            <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,44rem)_1fr]">
+            <div className="grid gap-4">
               {faq.items.map((q, i) => (
                 <details
                   key={q}
@@ -108,16 +78,13 @@ export default function SertPalet() {
                 </details>
               ))}
             </div>
+            <FaqArt />
+            </div>
           </section>
         </div>
       </main>
 
-      <footer className="border-t-2 border-[#010101] bg-[#FE2C55] text-[#010101]">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-5 py-6 text-xs font-bold">
-          <span>{footer.left}</span>
-          <span>{footer.right}</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
