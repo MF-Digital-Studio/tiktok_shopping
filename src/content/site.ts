@@ -141,6 +141,14 @@ export const blog = {
           heading: "İlk kampanyada neye bakılır?",
           text: "Videoyu kaç kişinin izlediğiyle başla, ardından kaç kişinin ürünü açtığına ve kaç siparişin gerçekleştiğine bak. İzlenme yüksek, ürün tıklaması düşükse videoda ürünün ne zaman ve nasıl gösterildiğini incele. Tıklama geliyor ama sipariş gelmiyorsa fiyat, kargo ve ürün sayfasındaki açıklamalar ayrı ayrı değerlendirilebilir.",
         },
+        {
+          heading: "Başlamadan önce neleri hazırla?",
+          text: "Creator videosu ilgi çekse bile ürün sayfası zayıfsa sipariş gelmez. Hedef pazarında TikTok Shop’un sunulup sunulmadığını kontrol et. Ürün başlığı, görseller, ölçü ve kapasite gibi bilgiler eksiksiz olsun. Stok, kargo süresi ve iade koşulları açık yazsın. Creator’ın anlatacağı her şey sayfadaki bilgilerle uyumlu olmalı.",
+        },
+        {
+          heading: "Hangi ürünler creator iş birliğine uygun?",
+          text: "Kullanımı kamerada gösterilebilen ürünler iş birliğinde daha rahat anlatılır: bir deneme, bir karşılaştırma ya da önce-sonra gibi. Termosta kapağın sızdırmazlığını göstermek buna örnektir. Tek cümleyle anlatılamayan ya da yalnızca etiketten anlaşılan ürünlerde önce neyin gösterilebileceğini düşün, sonra creator’la konuş.",
+        },
       ],
       source: "TikTok Shop — Satıcı merkezi",
       cta: { label: "Marka başvurusunu incele", type: "brand" },
@@ -163,6 +171,14 @@ export const blog = {
           heading: "Komisyon hangi aşamada oluşur?",
           text: "İzleyici ürün bağlantısından uygun bir satın alma yaptığında kampanya koşullarına göre komisyon kazanabilirsin. Videonun izlenmesi tek başına affiliate komisyonu oluşturmaz. Bir kampanyayı kabul etmeden önce ürün için tanımlanan oranı ve geçerli koşulları incele. Katılım şartlarını da hesabının bağlı olduğu pazar için kontrol et.",
         },
+        {
+          heading: "İlk videoyu nasıl kurarsın?",
+          text: "Tek ürün, tek mesaj. Videoyu izleyicinin sorusuyla aç, ürünü hemen kamerada göster ve denemeyi uzatmadan sonuca git. Ürün bağlantısının nerede olduğunu videoda kısaca belirt. Üç ürünü bir videoya doldurmak yerine her biri için ayrı, kısa bir video çekmek hem izleyiciyi hem de senin sonuçları okumanı kolaylaştırır.",
+        },
+        {
+          heading: "Sık yapılan hatalar",
+          text: "Ürünü denemeden “kesinlikle sızdırmaz” gibi kesin ifadeler kullanmak, markanın vermediği garantileri anlatmak, iş birliğini belirtmemek ve videoda gösterilen modelden farklı bir ürünü bağlamak en sık yapılan hatalardır. Bunlar hem izleyicinin güvenini hem de iş birliğinin devamını zedeler.",
+        },
       ],
       source: "TikTok Shop — Creator programı",
       cta: { label: "Creator başvurusunu incele", type: "creator" },
@@ -184,6 +200,14 @@ export const blog = {
         {
           heading: "Yayına sonradan gelenleri dahil et",
           text: "Yeni katılanlar ilk denemeyi kaçırabilir. Ara sıra ürünü ve denediğin özelliği tek cümlede hatırlat. Yayından sonra tekrarlanan soruları not et. Bunlar bir sonraki kısa video için konu, marka için de ürün sayfasına eklenebilecek açıklamalardır.",
+        },
+        {
+          heading: "Yayından önce hazırlık",
+          text: "Ürünü ve yedeğini yanına al, ürün bağlantısını ve fiyat bilgisini kontrol et. Işığı ve sesi kısa bir deneme kaydıyla dene. İzleyicilerin en çok soracağı üç soruyu önceden yaz ve her biri için bir cümlelik cevap hazırla. Böylece yayında soru gelince akışı bozmadan cevap verirsin.",
+        },
+        {
+          heading: "Yayın akışı için bir iskelet",
+          text: "Açılışta konuyu ve ürünü tanıt. Sonra denemeyi yap ve sonucu göster. Ardından izleyicilerin sorularını yanıtla. Yayını kapatırken ürünü ve nereden ulaşılacağını bir kez daha hatırlat. Süreleri ürününe göre ayarla. Önemli olan her bölümün tek bir amacı olması.",
         },
       ],
       source: "TikTok Shop — LIVE Shopping",

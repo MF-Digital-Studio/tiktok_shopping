@@ -3,6 +3,13 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // Eski /tasarim-5 adresleri kökten sunulan yeni adreslere gider.
+  async redirects() {
+    return [
+      { source: "/tasarim-5", destination: "/", permanent: true },
+      { source: "/tasarim-5/:path*", destination: "/:path*", permanent: true },
+    ];
+  },
   partialPrefetching: true,
   turbopack: {
     // Üst klasördeki başka bir package-lock.json'ın kök sanılmasını engeller.

@@ -14,7 +14,7 @@ const shadow = ["[--sh:#FE2C55]", "[--sh:#25F4EE]", "[--sh:#FFFFFF]"];
 export function PostCard({ post, index }: { post: BlogPost; index: number }) {
   return (
     <Link
-      href={`/tasarim-5/blog/${post.slug}`}
+      href={`/blog/${post.slug}`}
       className={`${sticker} ${stickerHover} block bg-[#FFFFFF] p-5 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#25F4EE] ${tilt[index % 3]} ${shadow[index % 3]}`}
     >
       <span

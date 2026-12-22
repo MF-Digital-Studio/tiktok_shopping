@@ -1,9 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { tiktokSans } from "../../../fonts";
+import { tiktokSans } from "../../fonts";
 import { blog } from "@/content/site";
 import { En } from "../../en";
 import { SiteFooter, SiteHeader } from "../../chrome";
+import { PostCard } from "../../post-card";
+import { openGraph } from "@/lib/seo";
+import { JsonLd } from "@/lib/json-ld";
+import { SITE_URL } from "@/lib/analytics";
 import { bodyFont, darkDots, display, sticker } from "../../ui";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -15,7 +19,19 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const post = blog.posts.find((p) => p.slug === slug);
-  return { title: post ? `${post.title} — TikTok Shop Ajans` : "Yazı bulunamadı" };
+  if (!post) return { title: "Yazı bulunamadı" };
+  const title = `${post.title} — TikTok Shop Ajans`;
+  return {
+    title,
+    description: post.text,
+    alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: openGraph({
+      type: "article",
+      url: `/blog/${post.slug}`,
+      title,
+      description: post.text,
+    }),
+  };
 }
 
 export default async function BlogPost({ params }: Props) {
@@ -23,17 +39,41 @@ export default async function BlogPost({ params }: Props) {
   const post = blog.posts.find((p) => p.slug === slug);
   if (!post) notFound();
 
+  const url = `${SITE_URL}/blog/${post.slug}`;
   const accent = post.cta.type === "brand" ? "bg-[#FE2C55]" : "bg-[#25F4EE]";
 
   return (
     <div
       className={`${tiktokSans.variable} ${bodyFont} flex min-h-screen flex-col bg-[#010101] text-[#FFFFFF]`}
     >
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BlogPosting",
+              headline: post.title,
+              description: post.text,
+              inLanguage: "tr",
+              mainEntityOfPage: url,
+              url,
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Ana sayfa", item: `${SITE_URL}/` },
+                { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+                { "@type": "ListItem", position: 3, name: post.title, item: url },
+              ],
+            },
+          ],
+        }}
+      />
       <SiteHeader />
       <main className={`flex-1 overflow-x-clip [--sh:#FE2C55] ${darkDots}`}>
         <article className="mx-auto max-w-3xl px-5 py-14">
           <Link
-            href="/tasarim-5/blog"
+            href="/blog"
             className="mb-8 inline-block text-sm font-bold underline decoration-[#25F4EE] decoration-4 underline-offset-4 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#25F4EE]"
           >
             ← Tüm rehberler
@@ -73,12 +113,23 @@ export default async function BlogPost({ params }: Props) {
           </div>
 
           <Link
-            href={`/tasarim-5#basvuru-${post.cta.type}`}
+            href={`/#basvuru-${post.cta.type}`}
             className={`${sticker} ${display} mt-10 inline-block -rotate-1 ${accent} px-6 py-3 text-2xl shadow-[5px_5px_0_#FFFFFF] hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#FFFFFF]`}
           >
             {post.cta.label}
           </Link>
         </article>
+
+        <aside className="mx-auto max-w-6xl px-5 pb-16">
+          <h2 className={`${display} mb-6 text-3xl`}>Diğer rehberler</h2>
+          <div className="grid gap-7 md:grid-cols-2">
+            {blog.posts
+              .filter((p) => p.slug !== post.slug)
+              .map((p, i) => (
+                <PostCard key={p.slug} post={p} index={i} />
+              ))}
+          </div>
+        </aside>
       </main>
       <SiteFooter />
     </div>

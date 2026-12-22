@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { brand, footer } from "@/content/site";
-import { CookieSettingsLink } from "../consent";
+import { CookieSettingsLink } from "./consent";
 import { En } from "./en";
 import { display, sticker } from "./ui";
 
@@ -11,16 +11,16 @@ export function SiteHeader() {
   return (
     <header className="flex items-center justify-between border-b-2 border-[#FFFFFF]/30 bg-[#010101] px-5 py-3 [--sh:#010101]">
       <Link
-        href="/tasarim-5"
+        href="/"
         className={`${display} ${sticker} -rotate-2 bg-[#25F4EE] px-3 py-1 text-lg shadow-[3px_3px_0_#FE2C55] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#FE2C55]`}
       >
         <En>{brand}</En>
       </Link>
       <nav className="flex gap-3 text-sm font-medium">
-        <Link href="/tasarim-5/blog" className={navLink}>
+        <Link href="/blog" className={navLink}>
           Blog
         </Link>
-        <Link href="/tasarim-5#sss" className={navLink}>
+        <Link href="/#sss" className={navLink}>
           Sık sorulanlar
         </Link>
       </nav>
@@ -36,7 +36,7 @@ export function SiteFooter() {
         <span className="flex gap-4">
           <span>{footer.right}</span>
           <Link
-            href="/tasarim-5/gizlilik"
+            href="/gizlilik"
             className="underline underline-offset-4 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#010101]"
           >
             Gizlilik

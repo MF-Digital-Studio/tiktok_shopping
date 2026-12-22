@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       // Yasal sayfa aramada çıkmasın.
       disallow: [
-        "/tasarim-5/gizlilik",
+        "/gizlilik",
       ],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,

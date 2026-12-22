@@ -93,7 +93,7 @@ export function Consent() {
             Siteyi geliştirmek için Google Analytics çerezleri kullanmak
             istiyoruz. Reddedersen hiçbir analiz çerezi bırakılmaz.{" "}
             <a
-              href="/tasarim-5/gizlilik"
+              href="/gizlilik"
               className="underline underline-offset-2"
             >
               Ayrıntılar

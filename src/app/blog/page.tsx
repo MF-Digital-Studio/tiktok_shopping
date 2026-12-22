@@ -1,12 +1,22 @@
 import Link from "next/link";
-import { tiktokSans } from "../../fonts";
+import { tiktokSans } from "../fonts";
+import { openGraph } from "@/lib/seo";
 import { blog } from "@/content/site";
 import { En } from "../en";
 import { SiteFooter, SiteHeader } from "../chrome";
 import { PostCard } from "../post-card";
 import { bodyFont, darkDots, display, sticker } from "../ui";
 
-export const metadata = { title: "TikTok Shop Blog — Tüm rehberler" };
+export const metadata = {
+  title: "TikTok Shop Blog — Tüm rehberler",
+  description:
+    "TikTok Shop’ta marka olarak satış yapmak ve creator olarak komisyon kazanmak için kısa rehberler.",
+  alternates: { canonical: "/blog" },
+  openGraph: openGraph({
+    url: "/blog",
+    title: "TikTok Shop Blog — Tüm rehberler",
+  }),
+};
 
 export default function BlogIndex() {
   return (
@@ -17,7 +27,7 @@ export default function BlogIndex() {
       <main className={`flex-1 overflow-x-clip [--sh:#FE2C55] ${darkDots}`}>
         <div className="mx-auto max-w-6xl px-5 py-14">
           <Link
-            href="/tasarim-5"
+            href="/"
             className="mb-8 inline-block text-sm font-bold underline decoration-[#25F4EE] decoration-4 underline-offset-4 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#25F4EE]"
           >
             ← Ana sayfa

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { tiktokSans } from "../../fonts";
+import { tiktokSans } from "../fonts";
 import { notice } from "@/content/legal";
 import { bodyFont } from "../ui";
 
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     >
       <main className="mx-auto max-w-2xl px-5 py-12 text-xs leading-relaxed">
         <Link
-          href="/tasarim-5"
+          href="/"
           className="mb-8 inline-block underline underline-offset-4 hover:text-[#FFFFFF]/80 focus-visible:text-[#FFFFFF]/80 focus-visible:outline-none"
         >
           ← Ana sayfa
