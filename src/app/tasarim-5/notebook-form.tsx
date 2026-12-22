@@ -10,8 +10,32 @@ import { submitApplication, type FormState } from "./actions";
 import { display, sticker } from "./ui";
 
 const accent: Record<FormType, string> = {
-  brand: "bg-[#FF6A13]",
-  creator: "bg-[#7B2FF7] !text-[#F3EEE3]",
+  brand: "bg-[#FE2C55]",
+  creator: "bg-[#25F4EE]",
+};
+
+const CONFETTI = [
+  { x: -150, y: -90, r: 200, c: "bg-[#FE2C55]", s: "size-3" },
+  { x: 140, y: -110, r: -160, c: "bg-[#25F4EE]", s: "size-4 rounded-full" },
+  { x: -90, y: -150, r: 120, c: "bg-[#010101]", s: "size-2" },
+  { x: 70, y: -160, r: -240, c: "bg-[#FE2C55]", s: "size-2.5 rounded-full" },
+  { x: 200, y: -30, r: 180, c: "bg-[#010101]", s: "size-3" },
+  { x: -200, y: -20, r: -120, c: "bg-[#25F4EE]", s: "size-3" },
+  { x: -120, y: 40, r: 260, c: "bg-[#25F4EE]", s: "size-2.5 rounded-full" },
+  { x: 150, y: 50, r: -200, c: "bg-[#FE2C55]", s: "size-3" },
+  { x: 20, y: -130, r: 90, c: "bg-[#25F4EE]", s: "size-2" },
+  { x: -40, y: 70, r: -90, c: "bg-[#010101]", s: "size-2.5 rounded-full" },
+];
+
+const NEXT_STEPS = [
+  "Başvurunu inceliyoruz.",
+  "Sana e-postayla dönüyoruz.",
+  "Birlikte ilk adımı planlıyoruz.",
+];
+
+const cardShadow: Record<FormType, string> = {
+  brand: "shadow-[5px_5px_0_#FE2C55]",
+  creator: "shadow-[5px_5px_0_#25F4EE]",
 };
 
 const initialState: FormState = { status: "idle" };
@@ -41,11 +65,11 @@ export function NotebookForm({ type, onClose }: Props) {
   }, [state.status]);
 
   return (
-    <div className="relative mx-auto w-full max-w-2xl px-6 py-8 pl-14 md:py-12 md:pl-20 [--sh:#0B0B0F]">
+    <div className="relative mx-auto w-full max-w-2xl px-6 py-8 pl-14 md:py-12 md:pl-20 [--sh:#010101]">
       <button
         type="button"
         onClick={onClose}
-        className={`${sticker} mb-6 -rotate-2 rounded-full bg-[#F3EEE3] px-3 py-1 text-sm font-bold hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#7B2FF7]`}
+        className={`${sticker} mb-6 -rotate-2 rounded-full bg-[#FFFFFF] px-3 py-1 text-sm font-bold hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#FE2C55]`}
       >
         ← {formCopy.back}
       </button>
@@ -55,18 +79,67 @@ export function NotebookForm({ type, onClose }: Props) {
           ref={statusRef}
           tabIndex={-1}
           role="status"
-          className="py-10 outline-none"
+          className="relative py-6 outline-none md:py-10"
         >
-          <p
-            className={`${display} inline-block -rotate-6 border-4 border-[#7B2FF7] px-5 py-2 text-6xl text-[#7B2FF7] md:text-7xl`}
-          >
-            {formCopy.successTitle}
+          <div className="relative inline-block">
+            <p
+              className={`${display} done-stamp inline-block border-4 border-[#FE2C55] bg-[#FFFFFF] px-5 py-2 text-6xl text-[#FE2C55] shadow-[6px_6px_0_#010101] md:text-7xl`}
+            >
+              {formCopy.successTitle}
+            </p>
+            <span aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2">
+              {CONFETTI.map((p, i) => (
+                <span
+                  key={i}
+                  className={`done-confetti absolute ${p.s} ${p.c}`}
+                  style={{
+                    "--cx": `${p.x}px`,
+                    "--cy": `${p.y}px`,
+                    "--cr": `${p.r}deg`,
+                    animationDelay: `${280 + i * 25}ms`,
+                  } as React.CSSProperties}
+                />
+              ))}
+            </span>
+          </div>
+
+          <p className="done-rise mt-8 max-w-md text-lg font-bold" style={{ animationDelay: "350ms" }}>
+            {formCopy.successText}
           </p>
-          <p className="mt-6 max-w-md text-lg">{formCopy.successText}</p>
+
+          <div
+            className={`${sticker} done-rise mt-6 max-w-sm rotate-1 bg-[#FFFFFF] p-4 ${cardShadow[type]}`}
+            style={{ animationDelay: "500ms" }}
+          >
+            <p className="text-xs font-bold tracking-wider uppercase">
+              {def.subject}
+            </p>
+            {state.values?.name && (
+              <p className="mt-2 text-lg font-bold">{state.values.name}</p>
+            )}
+            {state.values?.email && (
+              <p className="text-sm break-all">{state.values.email}</p>
+            )}
+          </div>
+
+          <ol className="done-rise mt-6 grid max-w-sm gap-2" style={{ animationDelay: "650ms" }}>
+            {NEXT_STEPS.map((step, i) => (
+              <li key={step} className="flex items-center gap-3 text-sm font-medium">
+                <span
+                  className={`grid size-7 shrink-0 place-items-center rounded-full border-2 border-[#010101] text-xs font-bold ${accent[type]}`}
+                >
+                  {i + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
+
           <button
             type="button"
             onClick={onClose}
-            className={`${sticker} mt-8 rotate-1 bg-[#C8FF2E] px-4 py-2 text-sm font-bold hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#7B2FF7]`}
+            className={`${sticker} done-rise mt-8 -rotate-1 bg-[#010101] px-4 py-2 text-sm font-bold !text-[#FFFFFF] hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#FE2C55]`}
+            style={{ animationDelay: "800ms" }}
           >
             {formCopy.close}
           </button>
@@ -85,7 +158,7 @@ export function NotebookForm({ type, onClose }: Props) {
             <h2
               ref={headingRef}
               tabIndex={-1}
-              className={`${display} ${sticker} inline-block -rotate-1 px-4 py-1 text-3xl shadow-[4px_4px_0_#0B0B0F] outline-none md:text-4xl ${accent[type]}`}
+              className={`${display} ${sticker} inline-block -rotate-1 px-4 py-1 text-3xl shadow-[4px_4px_0_#010101] outline-none md:text-4xl ${accent[type]}`}
             >
               {def.title}
             </h2>
@@ -105,13 +178,13 @@ export function NotebookForm({ type, onClose }: Props) {
                 placeholder={field.placeholder}
                 autoComplete={field.autoComplete}
                 defaultValue={state.values?.[field.name]}
-                className="mt-1 block h-11 w-full border-0 border-b-2 border-[#0B0B0F]/70 bg-transparent px-1 text-base placeholder:text-[#0B0B0F]/45 focus:border-[#7B2FF7] focus:bg-[#C8FF2E]/40 focus:outline-none"
+                className="mt-1 block h-11 w-full border-0 border-b-2 border-[#010101]/70 bg-transparent px-1 text-base placeholder:text-[#010101]/45 focus:border-[#FE2C55] focus:bg-[#25F4EE]/40 focus:outline-none"
               />
             </label>
           ))}
 
           {state.status === "error" && (
-            <p role="alert" className="text-sm font-bold text-[#7B2FF7]">
+            <p role="alert" className="inline-block bg-[#FE2C55] px-2 py-1 text-sm font-bold text-[#010101]">
               {state.message}
             </p>
           )}
@@ -123,7 +196,7 @@ export function NotebookForm({ type, onClose }: Props) {
               onClick={(e) => {
                 if (pending) e.preventDefault();
               }}
-              className={`${sticker} ${display} -rotate-1 px-6 py-3 text-2xl shadow-[5px_5px_0_#0B0B0F] hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#7B2FF7] ${accent[type]}`}
+              className={`${sticker} ${display} -rotate-1 px-6 py-3 text-2xl shadow-[5px_5px_0_#010101] hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#FE2C55] ${accent[type]}`}
             >
               {pending ? formCopy.sending : formCopy.submit}
             </button>

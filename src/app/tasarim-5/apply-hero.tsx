@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormType } from "@/content/forms";
 import { NotebookForm } from "./notebook-form";
-import { dots, darkDots, display, sticker } from "./ui";
+import { dots, display, sticker } from "./ui";
 
 type Props = {
   titleStart: string;
@@ -47,15 +47,15 @@ export function ApplyHero({
   const locked = choice !== null;
 
   return (
-    <div className="relative flex flex-1 flex-col overflow-hidden [--sh:#0B0B0F] [perspective:1800px] md:flex-row">
+    <div className="relative flex flex-1 flex-col overflow-hidden [--sh:#010101] [perspective:1800px] md:flex-row">
       <button
         type="button"
         inert={locked}
         onClick={(e) => open("brand", e.currentTarget)}
-        className={`group relative flex min-w-0 flex-1 flex-col items-start justify-end overflow-hidden bg-[#FF6A13] p-6 text-left text-[#0B0B0F] transition-[flex-grow] duration-500 hover:flex-[1.5] focus-visible:flex-[1.5] focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-[#0B0B0F] motion-reduce:transition-none md:p-10 ${dots}`}
+        className={`group relative flex min-w-0 flex-1 flex-col items-start justify-end overflow-hidden bg-[#FE2C55] p-6 text-left text-[#010101] transition-[flex-grow] duration-500 hover:flex-[1.5] focus-visible:flex-[1.5] focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-[#010101] motion-reduce:transition-none md:p-10 ${dots}`}
       >
         <span
-          className={`${sticker} absolute top-5 left-5 hidden -rotate-6 rounded-full bg-[#F3EEE3] px-3 py-1 text-xs font-bold md:block`}
+          className={`${sticker} absolute top-5 left-5 hidden -rotate-6 rounded-full bg-[#FFFFFF] px-3 py-1 text-xs font-bold md:block`}
         >
           satış yapmak istiyorum
         </span>
@@ -65,7 +65,7 @@ export function ApplyHero({
           {brandCta}
         </span>
         <span
-          className={`${sticker} mt-4 inline-block w-fit -rotate-2 bg-[#F3EEE3] px-3 py-1.5 text-sm font-bold group-hover:rotate-0`}
+          className={`${sticker} mt-4 inline-block w-fit -rotate-2 bg-[#FFFFFF] px-3 py-1.5 text-sm font-bold group-hover:rotate-0`}
         >
           Marka başvurusunu aç →
         </span>
@@ -75,10 +75,10 @@ export function ApplyHero({
         type="button"
         inert={locked}
         onClick={(e) => open("creator", e.currentTarget)}
-        className={`group relative flex min-w-0 flex-1 flex-col items-start justify-end overflow-hidden bg-[#7B2FF7] p-6 text-left text-[#F3EEE3] transition-[flex-grow] duration-500 hover:flex-[1.5] focus-visible:flex-[1.5] focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-[#C8FF2E] motion-reduce:transition-none md:items-end md:p-10 md:text-right ${darkDots}`}
+        className={`group relative flex min-w-0 flex-1 flex-col items-start justify-end overflow-hidden bg-[#25F4EE] p-6 text-left text-[#010101] transition-[flex-grow] duration-500 hover:flex-[1.5] focus-visible:flex-[1.5] focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-[#25F4EE] motion-reduce:transition-none md:items-end md:p-10 md:text-right ${dots}`}
       >
         <span
-          className={`${sticker} absolute top-5 right-5 hidden rotate-6 rounded-full bg-[#C8FF2E] px-3 py-1 text-xs font-bold md:block`}
+          className={`${sticker} absolute top-5 right-5 hidden rotate-6 rounded-full bg-[#FFFFFF] px-3 py-1 text-xs font-bold md:block`}
         >
           komisyon kazanmak istiyorum
         </span>
@@ -88,7 +88,7 @@ export function ApplyHero({
           {creatorCta}
         </span>
         <span
-          className={`${sticker} mt-4 inline-block w-fit rotate-2 bg-[#F3EEE3] px-3 py-1.5 text-sm font-bold group-hover:rotate-0`}
+          className={`${sticker} mt-4 inline-block w-fit rotate-2 bg-[#FFFFFF] px-3 py-1.5 text-sm font-bold group-hover:rotate-0`}
         >
           Creator başvurusunu aç →
         </span>
@@ -99,15 +99,15 @@ export function ApplyHero({
         className="pointer-events-none absolute top-1/2 left-1/2 w-[min(92vw,44rem)] -translate-x-1/2 -translate-y-1/2 -rotate-2 text-center"
       >
         <h1
-          className={`${display} ${sticker} bg-[#F3EEE3] px-4 py-4 text-[clamp(1.6rem,4.4vw,3.4rem)] leading-[1.05] shadow-[7px_7px_0_#0B0B0F]`}
+          className={`${display} ${sticker} bg-[#FFFFFF] px-4 py-4 text-[clamp(1.6rem,4.4vw,3.4rem)] leading-[1.05] shadow-[7px_7px_0_#010101]`}
         >
           {titleStart}{" "}
-          <span className="bg-[#C8FF2E] px-2 [box-decoration-break:clone]">
+          <span className="bg-[#25F4EE] px-2 [box-decoration-break:clone]">
             {titleEnd}
           </span>
         </h1>
         <p
-          className={`${sticker} mx-auto mt-4 inline-block max-w-md rotate-1 bg-[#F3EEE3] px-3 py-2 text-sm`}
+          className={`${sticker} mx-auto mt-4 inline-block max-w-md rotate-1 bg-[#FFFFFF] px-3 py-2 text-sm`}
         >
           {text}
         </p>
@@ -119,7 +119,7 @@ export function ApplyHero({
           aria-modal="true"
           aria-label={choice === "brand" ? "Marka başvurusu" : "Creator başvurusu"}
           data-closing={closing}
-          className="page-sheet absolute inset-0 z-20 overflow-y-auto bg-[#F3EEE3] text-[#0B0B0F]"
+          className="page-sheet absolute inset-0 z-20 overflow-y-auto bg-[#FFFFFF] text-[#010101]"
           onKeyDown={(e) => {
             if (e.key === "Escape") setClosing(true);
           }}

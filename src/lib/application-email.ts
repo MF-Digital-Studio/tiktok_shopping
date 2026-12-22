@@ -1,6 +1,6 @@
 // Başvuru e-postasının HTML ve düz metin hâli. Dış bağımlılığı yok.
 // E-posta istemcileri için tablo düzeni ve satır içi stil kullanılır.
-// Palet: siyah #0B0B0F · mor #7B2FF7 · turuncu #FF6A13 · krem #F3EEE3 · asit yeşil #C8FF2E
+// TikTok paleti: siyah #010101 · beyaz #FFFFFF · turkuaz #25F4EE · kırmızı-pembe #FE2C55
 
 export type EmailField = { label: string; value: string };
 
@@ -12,11 +12,10 @@ type Input = {
   receivedAt?: Date;
 };
 
-const INK = "#0B0B0F";
-const PAPER = "#F3EEE3";
-const LIME = "#C8FF2E";
-const PURPLE = "#7B2FF7";
-const ORANGE = "#FF6A13";
+const INK = "#010101";
+const PAPER = "#FFFFFF";
+const CYAN = "#25F4EE";
+const PINK = "#FE2C55";
 
 const DISPLAY = "Impact,'Arial Narrow Bold','Arial Black',Arial,sans-serif";
 const BODY = "Arial,Helvetica,sans-serif";
@@ -37,8 +36,8 @@ export function renderApplicationEmail({
   replyTo,
   receivedAt = new Date(),
 }: Input): { html: string; text: string } {
-  const band = kind === "brand" ? ORANGE : PURPLE;
-  const bandText = kind === "brand" ? INK : PAPER;
+  const band = kind === "brand" ? PINK : CYAN;
+  const bandText = INK;
   const when = receivedAt.toLocaleString("tr-TR", {
     timeZone: "Europe/Istanbul",
     dateStyle: "long",
@@ -77,7 +76,7 @@ export function renderApplicationEmail({
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
         <tr>
           <td style="padding:0 0 22px 4px;">
-            <span style="display:inline-block;background:${LIME};color:${INK};font-family:${DISPLAY};font-size:20px;letter-spacing:1px;text-transform:uppercase;padding:6px 12px;border:2px solid ${INK};box-shadow:4px 4px 0 ${PURPLE};">TikTok Shop Ajans</span>
+            <span style="display:inline-block;background:${CYAN};color:${INK};font-family:${DISPLAY};font-size:20px;letter-spacing:1px;text-transform:uppercase;padding:6px 12px;border:2px solid ${INK};box-shadow:4px 4px 0 ${PINK};">TikTok Shop Ajans</span>
           </td>
         </tr>
         <tr>
@@ -92,7 +91,7 @@ export function renderApplicationEmail({
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows}
             </table>
             <div style="padding-top:20px;">
-              <a href="${escapeHtml(replyHref)}" style="display:inline-block;background:${LIME};color:${INK};font-family:${DISPLAY};font-size:20px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:12px 22px;border:2px solid ${INK};box-shadow:4px 4px 0 ${INK};">Yanıtla</a>
+              <a href="${escapeHtml(replyHref)}" style="display:inline-block;background:${CYAN};color:${INK};font-family:${DISPLAY};font-size:20px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:12px 22px;border:2px solid ${INK};box-shadow:4px 4px 0 ${INK};">Yanıtla</a>
             </div>
           </td>
         </tr>

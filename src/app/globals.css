@@ -49,9 +49,9 @@ body {
 .notebook-rules {
   pointer-events: none;
   background-image:
-    radial-gradient(circle at 14px 50%, #0b0b0f 0 6px, transparent 7px),
-    linear-gradient(90deg, transparent 54px, rgba(255, 106, 19, 0.7) 54px, rgba(255, 106, 19, 0.7) 56px, transparent 56px),
-    repeating-linear-gradient(transparent 0 35px, rgba(123, 47, 247, 0.22) 35px 36px);
+    radial-gradient(circle at 14px 50%, #010101 0 6px, transparent 7px),
+    linear-gradient(90deg, transparent 54px, rgba(254, 44, 85, 0.75) 54px, rgba(254, 44, 85, 0.75) 56px, transparent 56px),
+    repeating-linear-gradient(transparent 0 35px, rgba(37, 244, 238, 0.55) 35px 36px);
   background-size: 28px 44px, 100% 100%, 100% 36px;
   background-repeat: repeat-y, no-repeat, repeat;
 }
@@ -59,9 +59,9 @@ body {
 @media (min-width: 768px) {
   .notebook-rules {
     background-image:
-      radial-gradient(circle at 18px 50%, #0b0b0f 0 7px, transparent 8px),
-      linear-gradient(90deg, transparent 78px, rgba(255, 106, 19, 0.7) 78px, rgba(255, 106, 19, 0.7) 80px, transparent 80px),
-      repeating-linear-gradient(transparent 0 35px, rgba(123, 47, 247, 0.22) 35px 36px);
+      radial-gradient(circle at 18px 50%, #010101 0 7px, transparent 8px),
+      linear-gradient(90deg, transparent 78px, rgba(254, 44, 85, 0.75) 78px, rgba(254, 44, 85, 0.75) 80px, transparent 80px),
+      repeating-linear-gradient(transparent 0 35px, rgba(37, 244, 238, 0.55) 35px 36px);
   }
 }
 
@@ -121,4 +121,28 @@ body {
   .page-sheet:not([data-closing="true"])::after {
     display: none;
   }
+}
+
+/* Başvuru alındı ekranı */
+@keyframes stamp-slam {
+  0% { opacity: 0; transform: translateY(-60px) rotate(-18deg) scale(2.2); }
+  55% { opacity: 1; transform: translateY(0) rotate(-6deg) scale(0.92); }
+  75% { transform: translateY(0) rotate(-6deg) scale(1.05); }
+  100% { opacity: 1; transform: translateY(0) rotate(-6deg) scale(1); }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes confetti-burst {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(0.4); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--cx), var(--cy)) rotate(var(--cr)) scale(1); }
+}
+.done-stamp { animation: stamp-slam 650ms cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+.done-rise { animation: rise-in 500ms ease-out both; }
+.done-confetti { animation: confetti-burst 1100ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .done-stamp, .done-rise { animation: none; }
+  .done-confetti { display: none; }
 }

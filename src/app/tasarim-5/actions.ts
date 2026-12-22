@@ -51,7 +51,7 @@ export async function submitApplication(
     if (process.env.NODE_ENV !== "production") {
       // Yerelde anahtar yokken akışı denemek için gönderim taklit edilir.
       console.log("[başvuru - taklit]", type, values);
-      return { status: "success" };
+      return { status: "success", values };
     }
     console.error("RESEND_API_KEY veya APPLICATION_TO_EMAIL tanımlı değil.");
     return { status: "error", message: formCopy.errorGeneric, values };
@@ -85,5 +85,5 @@ export async function submitApplication(
     return { status: "error", message: formCopy.errorGeneric, values };
   }
 
-  return { status: "success" };
+  return { status: "success", values };
 }

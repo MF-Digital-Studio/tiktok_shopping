@@ -6,33 +6,33 @@ import { darkDots, display, sticker, stickerHover } from "./ui";
 export const metadata = { title: "Tasarım 5 — İki kapı + çıkartma, sert palet" };
 
 const tagColor: Record<string, string> = {
-  "Marka rehberi": "bg-[#FF6A13]",
-  "Creator rehberi": "bg-[#7B2FF7] !text-[#F3EEE3]",
-  "Canlı satış rehberi": "bg-[#C8FF2E]",
+  "Marka rehberi": "bg-[#FE2C55]",
+  "Creator rehberi": "bg-[#25F4EE]",
+  "Canlı satış rehberi": "bg-[#FFFFFF]",
 };
 
 export default function SertPalet() {
   return (
     <div
-      className={`${anton.variable} ${spaceMono.variable} min-h-screen bg-[#0B0B0F] text-[#F3EEE3]`}
+      className={`${anton.variable} ${spaceMono.variable} min-h-screen bg-[#010101] text-[#FFFFFF]`}
     >
-      <section className="flex min-h-[100svh] flex-col [--sh:#0B0B0F]">
-        <header className="flex items-center justify-between border-b-2 border-[#F3EEE3]/30 bg-[#0B0B0F] px-5 py-3">
+      <section className="flex min-h-[100svh] flex-col [--sh:#010101]">
+        <header className="flex items-center justify-between border-b-2 border-[#FFFFFF]/30 bg-[#010101] px-5 py-3">
           <span
-            className={`${display} ${sticker} -rotate-2 bg-[#C8FF2E] px-3 py-1 text-lg shadow-[3px_3px_0_#7B2FF7]`}
+            className={`${display} ${sticker} -rotate-2 bg-[#25F4EE] px-3 py-1 text-lg shadow-[3px_3px_0_#FE2C55]`}
           >
             {brand}
           </span>
           <nav className="flex gap-3 text-sm font-medium">
             <a
               href="#blog"
-              className="rounded-full border-2 border-[#F3EEE3] px-3 py-1 hover:bg-[#FF6A13] hover:text-[#0B0B0F] focus-visible:bg-[#FF6A13] focus-visible:text-[#0B0B0F] focus-visible:outline-none"
+              className="rounded-full border-2 border-[#FFFFFF] px-3 py-1 hover:bg-[#FE2C55] hover:text-[#010101] focus-visible:bg-[#FE2C55] focus-visible:text-[#010101] focus-visible:outline-none"
             >
               Blog
             </a>
             <a
               href="#sss"
-              className="rounded-full border-2 border-[#F3EEE3] px-3 py-1 hover:bg-[#FF6A13] hover:text-[#0B0B0F] focus-visible:bg-[#FF6A13] focus-visible:text-[#0B0B0F] focus-visible:outline-none"
+              className="rounded-full border-2 border-[#FFFFFF] px-3 py-1 hover:bg-[#FE2C55] hover:text-[#010101] focus-visible:bg-[#FE2C55] focus-visible:text-[#010101] focus-visible:outline-none"
             >
               Sık sorulanlar
             </a>
@@ -48,11 +48,11 @@ export default function SertPalet() {
         />
       </section>
 
-      <main className={`border-t-2 border-[#F3EEE3]/30 [--sh:#FF6A13] ${darkDots}`}>
+      <main className={`border-t-2 border-[#FFFFFF]/30 [--sh:#FE2C55] ${darkDots}`}>
         <div className="mx-auto max-w-6xl px-5">
           <section id="blog" className="py-16">
             <h2
-              className={`${display} ${sticker} mb-10 inline-block -rotate-1 bg-[#FF6A13] px-4 py-1 text-4xl shadow-[5px_5px_0_#F3EEE3] md:text-5xl`}
+              className={`${display} ${sticker} mb-10 inline-block -rotate-1 bg-[#FE2C55] px-4 py-1 text-4xl shadow-[5px_5px_0_#FFFFFF] md:text-5xl`}
             >
               {blog.title}
             </h2>
@@ -60,12 +60,12 @@ export default function SertPalet() {
               {blog.posts.map((post, i) => (
                 <article
                   key={post.title}
-                  className={`${sticker} ${stickerHover} bg-[#F3EEE3] p-5 ${
+                  className={`${sticker} ${stickerHover} bg-[#FFFFFF] p-5 ${
                     ["-rotate-1", "rotate-1", "-rotate-2"][i]
-                  } ${["[--sh:#FF6A13]", "[--sh:#7B2FF7]", "[--sh:#C8FF2E]"][i]}`}
+                  } ${["[--sh:#FE2C55]", "[--sh:#25F4EE]", "[--sh:#FFFFFF]"][i]}`}
                 >
                   <span
-                    className={`inline-block rounded-full border-2 border-[#0B0B0F] px-3 py-0.5 text-xs font-bold ${tagColor[post.tag]}`}
+                    className={`inline-block rounded-full border-2 border-[#010101] px-3 py-0.5 text-xs font-bold ${tagColor[post.tag]}`}
                   >
                     {post.tag}
                   </span>
@@ -78,7 +78,7 @@ export default function SertPalet() {
             </div>
             <a
               href="#"
-              className="mt-8 inline-block font-bold underline decoration-[#C8FF2E] decoration-4 underline-offset-4 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#C8FF2E]"
+              className="mt-8 inline-block font-bold underline decoration-[#25F4EE] decoration-4 underline-offset-4 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#25F4EE]"
             >
               {blog.all}
             </a>
@@ -86,7 +86,7 @@ export default function SertPalet() {
 
           <section id="sss" className="pb-20">
             <h2
-              className={`${display} ${sticker} mb-8 inline-block rotate-1 bg-[#7B2FF7] px-4 py-1 text-4xl !text-[#F3EEE3] shadow-[5px_5px_0_#F3EEE3] md:text-5xl`}
+              className={`${display} ${sticker} mb-8 inline-block rotate-1 bg-[#25F4EE] px-4 py-1 text-4xl shadow-[5px_5px_0_#FFFFFF] md:text-5xl`}
             >
               {faq.title}
             </h2>
@@ -94,13 +94,13 @@ export default function SertPalet() {
               {faq.items.map((q, i) => (
                 <details
                   key={q}
-                  className={`group border-2 border-[#0B0B0F] bg-[#F3EEE3] text-[#0B0B0F] shadow-[5px_5px_0_var(--sh)] ${
+                  className={`group border-2 border-[#010101] bg-[#FFFFFF] text-[#010101] shadow-[5px_5px_0_var(--sh)] ${
                     i % 2 ? "rotate-[0.6deg]" : "-rotate-[0.6deg]"
                   }`}
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-bold focus-visible:outline-4 focus-visible:outline-[#7B2FF7]">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-bold focus-visible:outline-4 focus-visible:outline-[#25F4EE]">
                     {q}
-                    <span className="grid size-7 shrink-0 place-items-center rounded-full border-2 border-[#0B0B0F] bg-[#C8FF2E] transition-transform group-open:rotate-45 motion-reduce:transition-none">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-full border-2 border-[#010101] bg-[#25F4EE] transition-transform group-open:rotate-45 motion-reduce:transition-none">
                       +
                     </span>
                   </summary>
@@ -112,7 +112,7 @@ export default function SertPalet() {
         </div>
       </main>
 
-      <footer className="border-t-2 border-[#0B0B0F] bg-[#FF6A13] text-[#0B0B0F]">
+      <footer className="border-t-2 border-[#010101] bg-[#FE2C55] text-[#010101]">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-5 py-6 text-xs font-bold">
           <span>{footer.left}</span>
           <span>{footer.right}</span>
