@@ -211,6 +211,6 @@ export const faq = {
 };
 
 export const footer = {
-  left: "tiktokshopajans.com · Bağımsız ajans başvuru taslağı",
+  left: "tiktokshopbasvuru.com · Bağımsız ajans başvuru taslağı",
   right: "TikTok kaynakları",
 };

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { brand, footer } from "@/content/site";
+import { CookieSettingsLink } from "../consent";
 import { En } from "./en";
 import { display, sticker } from "./ui";
 
@@ -40,6 +41,7 @@ export function SiteFooter() {
           >
             Gizlilik
           </Link>
+          <CookieSettingsLink />
         </span>
       </div>
     </footer>

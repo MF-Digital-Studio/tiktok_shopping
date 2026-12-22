@@ -7,6 +7,8 @@ export const controller = {
 };
 
 // TODO: müşteriyle netleştir. "Süresiz" saklama KVKK m.4'e aykırıdır.
+import { GA_ID } from "@/lib/analytics";
+
 export const retention = "başvuru tarihinden itibaren 2 yıl";
 
 export type LegalSection = { heading: string; paragraphs?: string[]; items?: string[] };
@@ -63,7 +65,13 @@ export const notice: { title: string; intro: string; sections: LegalSection[] } 
     {
       heading: "Çerezler ve üçüncü taraf içerikler",
       paragraphs: [
-        "Bu site çerez kullanmaz, analiz veya reklam amaçlı hiçbir izleme aracı içermez.",
+        ...(GA_ID
+          ? [
+              "Siteyi geliştirmek için, yalnızca onay verirsen Google Analytics (Google LLC, ABD) çerezleri kullanılır. Bu çerezler ziyaret sayısı, sayfa ve cihaz gibi bilgileri toplar; reklam amacıyla kullanılmaz. Onay vermezsen hiçbir analiz çerezi yüklenmez. Tercihini sayfa altındaki “Çerez tercihleri” bağlantısından istediğin zaman değiştirebilirsin.",
+            ]
+          : [
+              "Bu site çerez kullanmaz, analiz veya reklam amaçlı hiçbir izleme aracı içermez.",
+            ]),
         "Sayfadaki YouTube videolarının küçük resimleri Google sunucularından yüklenir; bu sırada IP adresin Google’a ulaşır. Bir videoyu oynatırsan YouTube’un oynatıcısı yüklenir ve Google’ın kendi koşulları geçerli olur.",
       ],
     },
