@@ -5,23 +5,24 @@ import { En } from "./en";
 import { display, sticker } from "./ui";
 
 const navLink =
-  "rounded-full border-2 border-[#FFFFFF] px-3 py-1 hover:bg-[#FE2C55] hover:text-[#010101] focus-visible:bg-[#FE2C55] focus-visible:text-[#010101] focus-visible:outline-none";
+  "rounded-full border-2 border-[#FFFFFF] px-3 py-1 whitespace-nowrap hover:bg-[#FE2C55] hover:text-[#010101] focus-visible:bg-[#FE2C55] focus-visible:text-[#010101] focus-visible:outline-none";
 
 export function SiteHeader() {
   return (
-    <header className="flex items-center justify-between border-b-2 border-[#FFFFFF]/30 bg-[#010101] px-5 py-3 [--sh:#010101]">
+    <header className="flex items-center justify-between gap-3 border-b-2 border-[#FFFFFF]/30 bg-[#010101] px-4 py-3 sm:px-5 [--sh:#010101]">
       <Link
         href="/"
-        className={`${display} ${sticker} -rotate-2 bg-[#25F4EE] px-3 py-1 text-lg shadow-[3px_3px_0_#FE2C55] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#FE2C55]`}
+        className={`${display} ${sticker} -rotate-2 bg-[#25F4EE] px-2.5 py-1 text-base whitespace-nowrap sm:px-3 sm:text-lg shadow-[3px_3px_0_#FE2C55] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#FE2C55]`}
       >
         <En>{brand}</En>
       </Link>
-      <nav className="flex gap-3 text-sm font-medium">
+      <nav className="flex shrink-0 gap-2 text-sm font-medium sm:gap-3">
         <Link href="/blog" className={navLink}>
           Blog
         </Link>
-        <Link href="/#sss" className={navLink}>
-          Sık sorulanlar
+        <Link href="/#sss" className={navLink} aria-label="Sık sorulanlar (SSS)">
+          <span className="sm:hidden">SSS</span>
+          <span className="hidden sm:inline">Sık sorulanlar</span>
         </Link>
       </nav>
     </header>

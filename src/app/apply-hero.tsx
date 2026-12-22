@@ -68,7 +68,7 @@ export function ApplyHero({
         type="button"
         inert={locked}
         onClick={(e) => open("brand", e.currentTarget)}
-        className={`group relative flex min-w-0 flex-1 flex-col items-start justify-end overflow-hidden bg-[#FE2C55] p-6 text-left text-[#010101] transition-[flex-grow] duration-500 hover:flex-[1.5] focus-visible:flex-[1.5] focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-[#010101] motion-reduce:transition-none md:p-10 ${dots}`}
+        className={`group relative order-1 flex min-w-0 flex-1 shrink-0 flex-col items-start justify-end overflow-hidden bg-[#FE2C55] p-6 text-left text-[#010101] transition-[flex-grow] duration-500 hover:flex-[1.5] focus-visible:flex-[1.5] focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-[#010101] motion-reduce:transition-none md:p-10 ${dots}`}
       >
         <span
           className={`${sticker} absolute top-5 left-5 hidden -rotate-6 rounded-full bg-[#FFFFFF] px-3 py-1 text-xs font-bold md:block`}
@@ -76,7 +76,7 @@ export function ApplyHero({
           satış yapmak istiyorum
         </span>
         <span
-          className={`${display} text-[clamp(3rem,16vw,5rem)] leading-[0.9] md:text-[clamp(3rem,7.5vw,8rem)]`}
+          className={`${display} text-[clamp(2.25rem,15vw,5rem)] leading-[0.9] md:text-[clamp(3rem,7.5vw,8rem)]`}
         >
           {brandCta}
         </span>
@@ -91,7 +91,7 @@ export function ApplyHero({
         type="button"
         inert={locked}
         onClick={(e) => open("creator", e.currentTarget)}
-        className={`group relative flex min-w-0 flex-1 flex-col items-start justify-end overflow-hidden bg-[#25F4EE] p-6 text-left text-[#010101] transition-[flex-grow] duration-500 hover:flex-[1.5] focus-visible:flex-[1.5] focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-[#25F4EE] motion-reduce:transition-none md:items-end md:p-10 md:text-right ${dots}`}
+        className={`group relative order-3 flex min-w-0 flex-1 shrink-0 flex-col items-start justify-end overflow-hidden bg-[#25F4EE] p-6 text-left text-[#010101] transition-[flex-grow] duration-500 hover:flex-[1.5] focus-visible:flex-[1.5] focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-[#25F4EE] motion-reduce:transition-none md:items-end md:p-10 md:text-right ${dots}`}
       >
         <span
           className={`${sticker} absolute top-5 right-5 hidden rotate-6 rounded-full bg-[#FFFFFF] px-3 py-1 text-xs font-bold md:block`}
@@ -99,7 +99,7 @@ export function ApplyHero({
           komisyon kazanmak istiyorum
         </span>
         <span
-          className={`${display} text-[clamp(3rem,16vw,5rem)] leading-[0.9] md:text-[clamp(3rem,7.5vw,8rem)]`}
+          className={`${display} text-[clamp(2.25rem,15vw,5rem)] leading-[0.9] md:text-[clamp(3rem,7.5vw,8rem)]`}
         >
           {creatorCta}
         </span>
@@ -110,12 +110,14 @@ export function ApplyHero({
         </span>
       </button>
 
+      {/* Mobilde iki kapının arasında kendi yerini kaplar (düğmeleri örtmez); masaüstünde ortada durur. */}
       <div
         aria-hidden={locked}
-        className="pointer-events-none absolute top-1/2 left-1/2 w-[min(92vw,44rem)] -translate-x-1/2 -translate-y-1/2 -rotate-2 text-center"
+        className="pointer-events-none order-2 shrink-0 bg-[linear-gradient(#FE2C55_50%,#25F4EE_50%)] px-4 py-3 text-center md:absolute md:z-10 md:top-1/2 md:left-1/2 md:w-[min(92vw,44rem)] md:-translate-x-1/2 md:-translate-y-1/2 md:-rotate-2 md:bg-none md:p-0"
       >
+        <div className="-rotate-2 md:rotate-0">
         <h1
-          className={`${display} ${sticker} bg-[#FFFFFF] px-4 py-4 text-[clamp(1.6rem,4.4vw,3.4rem)] leading-[1.05] shadow-[7px_7px_0_#010101]`}
+          className={`${display} ${sticker} bg-[#FFFFFF] px-4 py-4 text-[clamp(1.6rem,4.4vw,3.4rem)] leading-[1.25] md:leading-[1.05] shadow-[7px_7px_0_#010101]`}
         >
           <En>{titleStart}</En>{" "}
           <span className="bg-[#25F4EE] px-2 [box-decoration-break:clone]">
@@ -127,6 +129,7 @@ export function ApplyHero({
         >
           {text}
         </p>
+        </div>
       </div>
 
       {choice && (
