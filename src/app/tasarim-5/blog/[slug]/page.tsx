@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { anton, spaceMono } from "../../../fonts";
+import { tiktokSans } from "../../../fonts";
 import { blog } from "@/content/site";
 import { En } from "../../en";
 import { SiteFooter, SiteHeader } from "../../chrome";
-import { darkDots, display, sticker } from "../../ui";
+import { bodyFont, darkDots, display, sticker } from "../../ui";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,7 +27,7 @@ export default async function BlogPost({ params }: Props) {
 
   return (
     <div
-      className={`${anton.variable} ${spaceMono.variable} flex min-h-screen flex-col bg-[#010101] text-[#FFFFFF]`}
+      className={`${tiktokSans.variable} ${bodyFont} flex min-h-screen flex-col bg-[#010101] text-[#FFFFFF]`}
     >
       <SiteHeader />
       <main className={`flex-1 overflow-x-clip [--sh:#FE2C55] ${darkDots}`}>

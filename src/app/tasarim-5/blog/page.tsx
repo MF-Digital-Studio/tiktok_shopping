@@ -1,17 +1,17 @@
 import Link from "next/link";
-import { anton, spaceMono } from "../../fonts";
+import { tiktokSans } from "../../fonts";
 import { blog } from "@/content/site";
 import { En } from "../en";
 import { SiteFooter, SiteHeader } from "../chrome";
 import { PostCard } from "../post-card";
-import { darkDots, display, sticker } from "../ui";
+import { bodyFont, darkDots, display, sticker } from "../ui";
 
 export const metadata = { title: "TikTok Shop Blog — Tüm rehberler" };
 
 export default function BlogIndex() {
   return (
     <div
-      className={`${anton.variable} ${spaceMono.variable} flex min-h-screen flex-col bg-[#010101] text-[#FFFFFF]`}
+      className={`${tiktokSans.variable} ${bodyFont} flex min-h-screen flex-col bg-[#010101] text-[#FFFFFF]`}
     >
       <SiteHeader />
       <main className={`flex-1 overflow-x-clip [--sh:#FE2C55] ${darkDots}`}>

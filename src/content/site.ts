@@ -194,11 +194,19 @@ export const blog = {
 
 export const faq = {
   title: "Sık sorulanlar",
-  placeholder: "Taslak: yanıt metni eklenecek.",
   items: [
-    "Affiliate modeli nasıl çalışır?",
-    "Türkiye veya MENA’dan başvurabilir miyim?",
-    "LIVE Shopping’de creator ne yapar?",
+    {
+      q: "Affiliate modeli nasıl çalışır?",
+      a: "Creator, ürün bağlantısı içeren video veya canlı yayın üzerinden gerçekleşen uygun satışlardan komisyon kazanabilir. Oran ve koşullar ürüne ve kampanyaya göre değişir.",
+    },
+    {
+      q: "Türkiye veya MENA’dan başvurabilir miyim?",
+      a: "İlgi formunda bulunduğun ülkeyi paylaşabilirsin. TikTok Shop’a katılım ve uygulama içi satış imkânı hedef pazara ve platformun uygunluk koşullarına bağlıdır. Ajans başvurusu mağaza açılışı veya platform kabulü sağlamaz.",
+    },
+    {
+      q: "LIVE Shopping’de creator ne yapar?",
+      a: "Ürünü canlı yayında gösterir, izleyicilerin sorularını yanıtlar ve uygun pazarlarda alışveriş bağlantısını yayınla birlikte paylaşır.",
+    },
   ],
 };
 

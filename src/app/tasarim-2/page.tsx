@@ -96,7 +96,7 @@ export default function CikartmaPage() {
             {faq.title}
           </h2>
           <div className="grid max-w-3xl gap-4">
-            {faq.items.map((q, i) => (
+            {faq.items.map(({ q, a }, i) => (
               <details
                 key={q}
                 className={`group border-2 border-[#111] bg-[#FBF8F1] shadow-[5px_5px_0_#111] ${
@@ -109,7 +109,7 @@ export default function CikartmaPage() {
                     +
                   </span>
                 </summary>
-                <p className="px-5 pb-4 text-sm">{faq.placeholder}</p>
+                <p className="px-5 pb-4 text-sm">{a}</p>
               </details>
             ))}
           </div>

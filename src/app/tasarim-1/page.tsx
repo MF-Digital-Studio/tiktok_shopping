@@ -100,7 +100,7 @@ export default function FisPage() {
             {faq.title}
           </h2>
           <div className="max-w-3xl divide-y divide-dashed divide-[#1A1A1A] border-y border-dashed border-[#1A1A1A]">
-            {faq.items.map((q, i) => (
+            {faq.items.map(({ q, a }, i) => (
               <details key={q} className="group py-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5322D]">
                   <span>
@@ -110,7 +110,7 @@ export default function FisPage() {
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm">{faq.placeholder}</p>
+                <p className="mt-3 text-sm">{a}</p>
               </details>
             ))}
           </div>

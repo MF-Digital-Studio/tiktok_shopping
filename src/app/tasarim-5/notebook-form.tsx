@@ -189,6 +189,19 @@ export function NotebookForm({ type, onClose }: Props) {
             </p>
           )}
 
+          <p className="max-w-md text-xs leading-relaxed">
+            Bilgilerin yalnızca başvurunu değerlendirmek için işlenir.{" "}
+            <a
+              href="/tasarim-5/gizlilik"
+              target="_blank"
+              rel="noopener"
+              className="font-bold underline decoration-[#FE2C55] decoration-2 underline-offset-2"
+            >
+              Aydınlatma metnini
+            </a>{" "}
+            okuyabilirsin.
+          </p>
+
           <div>
             <button
               type="submit"

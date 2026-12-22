@@ -1,4 +1,4 @@
-import { anton, spaceMono } from "../fonts";
+import { tiktokSans } from "../fonts";
 import Link from "next/link";
 import { blog, faq, hero, roles } from "@/content/site";
 import { ApplyHero } from "./apply-hero";
@@ -7,14 +7,14 @@ import { En } from "./en";
 import { FaqArt } from "./faq-art";
 import { PostCard } from "./post-card";
 import { RoleExplainer } from "./role-explainer";
-import { darkDots, display, sticker } from "./ui";
+import { bodyFont, darkDots, display, sticker } from "./ui";
 
 export const metadata = { title: "Tasarım 5 — İki kapı + çıkartma, sert palet" };
 
 export default function SertPalet() {
   return (
     <div
-      className={`${anton.variable} ${spaceMono.variable} min-h-screen bg-[#010101] text-[#FFFFFF]`}
+      className={`${tiktokSans.variable} ${bodyFont} min-h-screen bg-[#010101] text-[#FFFFFF]`}
     >
       <section className="flex min-h-[100svh] flex-col [--sh:#010101]">
         <SiteHeader />
@@ -61,7 +61,7 @@ export default function SertPalet() {
             </h2>
             <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,44rem)_1fr]">
             <div className="grid gap-4">
-              {faq.items.map((q, i) => (
+              {faq.items.map(({ q, a }, i) => (
                 <details
                   key={q}
                   className={`group border-2 border-[#010101] bg-[#FFFFFF] text-[#010101] shadow-[5px_5px_0_var(--sh)] ${
@@ -74,7 +74,7 @@ export default function SertPalet() {
                       +
                     </span>
                   </summary>
-                  <p className="px-5 pb-4 text-sm">{faq.placeholder}</p>
+                  <p className="px-5 pb-4 text-sm">{a}</p>
                 </details>
               ))}
             </div>

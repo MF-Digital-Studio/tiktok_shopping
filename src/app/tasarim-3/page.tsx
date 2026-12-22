@@ -105,7 +105,7 @@ export default function IkiKapiPage() {
             {faq.title}
           </h2>
           <div className="max-w-3xl divide-y-2 divide-[#111] border-y-2 border-[#111]">
-            {faq.items.map((q) => (
+            {faq.items.map(({ q, a }) => (
               <details key={q} className="group py-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#E5322D]">
                   {q}
@@ -113,7 +113,7 @@ export default function IkiKapiPage() {
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm">{faq.placeholder}</p>
+                <p className="mt-3 text-sm">{a}</p>
               </details>
             ))}
           </div>

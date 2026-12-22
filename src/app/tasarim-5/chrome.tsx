@@ -32,7 +32,15 @@ export function SiteFooter() {
     <footer className="border-t-2 border-[#010101] bg-[#FE2C55] text-[#010101]">
       <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-5 py-6 text-xs font-bold">
         <span>{footer.left}</span>
-        <span>{footer.right}</span>
+        <span className="flex gap-4">
+          <span>{footer.right}</span>
+          <Link
+            href="/tasarim-5/gizlilik"
+            className="underline underline-offset-4 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#010101]"
+          >
+            Gizlilik
+          </Link>
+        </span>
       </div>
     </footer>
   );
