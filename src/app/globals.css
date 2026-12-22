@@ -24,3 +24,101 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Defter sayfası çevirme: ana sayfadaki başvuru formu */
+.page-sheet {
+  transform-origin: left center;
+  backface-visibility: hidden;
+  animation: page-open-x 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.page-sheet[data-closing="true"] {
+  animation: page-close-x 450ms cubic-bezier(0.5, 0, 0.8, 0.4) both;
+}
+
+.page-sheet:not([data-closing="true"])::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(11, 11, 15, 0.55), transparent 65%);
+  animation: page-shade 700ms ease-out both;
+}
+
+/* Kâğıt: çizgiler, kenar boşluğu çizgisi ve spiral delikleri */
+.notebook-rules {
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 14px 50%, #0b0b0f 0 6px, transparent 7px),
+    linear-gradient(90deg, transparent 54px, rgba(255, 106, 19, 0.7) 54px, rgba(255, 106, 19, 0.7) 56px, transparent 56px),
+    repeating-linear-gradient(transparent 0 35px, rgba(123, 47, 247, 0.22) 35px 36px);
+  background-size: 28px 44px, 100% 100%, 100% 36px;
+  background-repeat: repeat-y, no-repeat, repeat;
+}
+
+@media (min-width: 768px) {
+  .notebook-rules {
+    background-image:
+      radial-gradient(circle at 18px 50%, #0b0b0f 0 7px, transparent 8px),
+      linear-gradient(90deg, transparent 78px, rgba(255, 106, 19, 0.7) 78px, rgba(255, 106, 19, 0.7) 80px, transparent 80px),
+      repeating-linear-gradient(transparent 0 35px, rgba(123, 47, 247, 0.22) 35px 36px);
+  }
+}
+
+@media (max-width: 767px) {
+  .page-sheet {
+    transform-origin: center top;
+    animation-name: page-open-y;
+  }
+  .page-sheet[data-closing="true"] {
+    animation-name: page-close-y;
+  }
+  .page-sheet:not([data-closing="true"])::after {
+    background: linear-gradient(180deg, rgba(11, 11, 15, 0.55), transparent 65%);
+  }
+}
+
+@keyframes page-open-x {
+  from { transform: rotateY(-100deg); }
+  to { transform: rotateY(0deg); }
+}
+@keyframes page-close-x {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-100deg); }
+}
+@keyframes page-open-y {
+  from { transform: rotateX(100deg); }
+  to { transform: rotateX(0deg); }
+}
+@keyframes page-close-y {
+  from { transform: rotateX(0deg); }
+  to { transform: rotateX(100deg); }
+}
+@keyframes page-shade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes page-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes page-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-sheet,
+  .page-sheet[data-closing="true"] {
+    transform: none;
+  }
+  .page-sheet {
+    animation: page-fade-in 200ms ease-out both;
+  }
+  .page-sheet[data-closing="true"] {
+    animation: page-fade-out 200ms ease-in both;
+  }
+  .page-sheet:not([data-closing="true"])::after {
+    display: none;
+  }
+}
