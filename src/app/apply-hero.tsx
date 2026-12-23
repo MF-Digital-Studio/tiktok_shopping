@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEventHandler } from "react";
 import type { FormType } from "@/content/forms";
 import { En } from "./en";
 import { chooseRole, isHomeReload } from "./home-content";
@@ -17,6 +17,54 @@ type Props = {
 
 // Kapatma animasyonunun süresiyle (globals.css, .page-sheet) uyumlu olmalı.
 const CLOSE_MS = 450;
+
+// Defter sayfası ve kalem: açılacak başvuru formunun küçük hâli.
+function ApplyButton({
+  label,
+  tint,
+  onClick,
+}: {
+  label: string;
+  tint: string;
+  onClick: MouseEventHandler<HTMLButtonElement>;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className="group/apply relative z-[1] mb-2 flex cursor-pointer items-center outline-none md:mb-5"
+    >
+      <span
+        className={`${sticker} grid size-12 -rotate-6 place-items-center rounded-2xl bg-[#FFFFFF] transition-transform group-hover/apply:rotate-0 group-hover/apply:scale-110 group-focus-visible/apply:outline-4 group-focus-visible/apply:outline-offset-4 group-focus-visible/apply:outline-[#010101] motion-reduce:transition-none md:size-20`}
+      >
+        <svg
+          viewBox="0 0 48 48"
+          aria-hidden="true"
+          className="size-8 overflow-visible md:size-14"
+          fill="none"
+          stroke="#010101"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M9 5h20l8 8v30H9z" fill="#FFFFFF" />
+          <path d="M29 5v8h8z" fill={tint} />
+          <path d="M15 19h15M15 26h11M15 33h7" />
+          <g className="transition-transform duration-300 group-hover/apply:-translate-x-1 group-hover/apply:translate-y-1 motion-reduce:transition-none">
+            <path d="M25 40l2-7 13-13 5 5-13 13z" fill={tint} />
+            <path d="M36.5 23.5l5 5" />
+          </g>
+        </svg>
+      </span>
+      <span
+        className={`${sticker} -ml-2 rotate-2 rounded-full bg-[#010101] py-1.5 pr-4 pl-5 text-sm font-bold text-[#FFFFFF] md:text-base`}
+      >
+        Başvur
+      </span>
+    </button>
+  );
+}
 
 export function ApplyHero({
   titleStart,
@@ -51,6 +99,12 @@ export function ApplyHero({
     }
     setClosing(false);
     setChoice(type);
+  }
+
+  function openFromDoor(type: FormType, el: HTMLElement) {
+    // Masaüstünde form banner'ın içinde açılır; banner'ın tamamı görünsün.
+    if (window.matchMedia("(min-width: 768px)").matches) window.scrollTo({ top: 0 });
+    open(type, el);
   }
 
   function close() {
@@ -116,51 +170,71 @@ export function ApplyHero({
 
   return (
     <div className="relative flex flex-1 flex-col overflow-hidden [--sh:#010101] md:flex-row md:[perspective:1800px]">
-      <button
-        type="button"
+      <div
         inert={locked}
-        onClick={() => chooseRole("brand")}
-        className={`group relative order-1 flex min-w-0 flex-1 shrink-0 flex-col items-start justify-end overflow-hidden bg-[#FE2C55] p-6 text-left text-[#010101] transition-[flex-grow] duration-500 hover:flex-[1.5] focus-visible:flex-[1.5] focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-[#010101] motion-reduce:transition-none md:p-10 ${dots}`}
+        className={`group relative order-1 flex min-w-0 flex-1 shrink-0 flex-col items-start justify-end overflow-hidden bg-[#FE2C55] px-6 py-4 text-[#010101] transition-[flex-grow] duration-500 hover:flex-[1.5] has-[:focus-visible]:flex-[1.5] motion-reduce:transition-none md:p-10 ${dots}`}
       >
         <span
           className={`${sticker} absolute top-5 left-5 hidden -rotate-6 rounded-full bg-[#FFFFFF] px-3 py-1 text-xs font-bold md:block`}
         >
           satış yapmak istiyorum
         </span>
-        <span
-          className={`${display} text-[clamp(2.25rem,15vw,5rem)] leading-[0.9] md:text-[clamp(3rem,7.5vw,8rem)]`}
+        <ApplyButton
+          label="Marka başvuru formunu aç"
+          tint="#25F4EE"
+          onClick={(e) => openFromDoor("brand", e.currentTarget)}
+        />
+        {/* Kapının geri kalanı (after katmanı) o tarafın içeriğini açar. */}
+        <button
+          type="button"
+          onClick={() => chooseRole("brand")}
+          className="flex cursor-pointer flex-col items-start text-left outline-none after:absolute after:inset-0 focus-visible:after:outline-4 focus-visible:after:-outline-offset-8 focus-visible:after:outline-[#010101]"
         >
-          {brandCta}
-        </span>
-        <span
-          className={`${sticker} mt-4 inline-block w-fit -rotate-2 bg-[#FFFFFF] px-3 py-1.5 text-sm font-bold group-hover:rotate-0`}
-        >
-          Markalar için neler var? ↓
-        </span>
-      </button>
+          <span
+            className={`${display} text-[clamp(2.25rem,15vw,5rem)] leading-[0.9] md:text-[clamp(3rem,7.5vw,8rem)]`}
+          >
+            {brandCta}
+          </span>
+          <span
+            className={`${sticker} mt-3 inline-block w-fit md:mt-4 -rotate-2 bg-[#FFFFFF] px-3 py-1.5 text-sm font-bold group-hover:rotate-0`}
+          >
+            Markalar için neler var? ↓
+          </span>
+        </button>
+      </div>
 
-      <button
-        type="button"
+      <div
         inert={locked}
-        onClick={() => chooseRole("creator")}
-        className={`group relative order-3 flex min-w-0 flex-1 shrink-0 flex-col items-start justify-end overflow-hidden bg-[#25F4EE] p-6 text-left text-[#010101] transition-[flex-grow] duration-500 hover:flex-[1.5] focus-visible:flex-[1.5] focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-[#25F4EE] motion-reduce:transition-none md:items-end md:p-10 md:text-right ${dots}`}
+        className={`group relative order-3 flex min-w-0 flex-1 shrink-0 flex-col items-start justify-end overflow-hidden bg-[#25F4EE] px-6 py-4 text-[#010101] transition-[flex-grow] duration-500 hover:flex-[1.5] has-[:focus-visible]:flex-[1.5] motion-reduce:transition-none md:items-end md:p-10 ${dots}`}
       >
         <span
           className={`${sticker} absolute top-5 right-5 hidden rotate-6 rounded-full bg-[#FFFFFF] px-3 py-1 text-xs font-bold md:block`}
         >
           komisyon kazanmak istiyorum
         </span>
-        <span
-          className={`${display} text-[clamp(2.25rem,15vw,5rem)] leading-[0.9] md:text-[clamp(3rem,7.5vw,8rem)]`}
+        <ApplyButton
+          label="Creator başvuru formunu aç"
+          tint="#FE2C55"
+          onClick={(e) => openFromDoor("creator", e.currentTarget)}
+        />
+        {/* Kapının geri kalanı (after katmanı) o tarafın içeriğini açar. */}
+        <button
+          type="button"
+          onClick={() => chooseRole("creator")}
+          className="flex cursor-pointer flex-col items-start text-left outline-none after:absolute after:inset-0 focus-visible:after:outline-4 focus-visible:after:-outline-offset-8 focus-visible:after:outline-[#010101] md:items-end md:text-right"
         >
-          {creatorCta}
-        </span>
-        <span
-          className={`${sticker} mt-4 inline-block w-fit rotate-2 bg-[#FFFFFF] px-3 py-1.5 text-sm font-bold group-hover:rotate-0`}
-        >
-          Creator’lar için neler var? ↓
-        </span>
-      </button>
+          <span
+            className={`${display} text-[clamp(2.25rem,15vw,5rem)] leading-[0.9] md:text-[clamp(3rem,7.5vw,8rem)]`}
+          >
+            {creatorCta}
+          </span>
+          <span
+            className={`${sticker} mt-3 inline-block w-fit md:mt-4 rotate-2 bg-[#FFFFFF] px-3 py-1.5 text-sm font-bold group-hover:rotate-0`}
+          >
+            Creator’lar için neler var? ↓
+          </span>
+        </button>
+      </div>
 
       {/* Mobilde iki kapının arasında kendi yerini kaplar (düğmeleri örtmez); masaüstünde ortada durur. */}
       <div
