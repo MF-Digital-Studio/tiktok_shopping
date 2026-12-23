@@ -6,10 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // Yasal sayfa aramada çıkmasın.
-      disallow: [
-        "/gizlilik",
-      ],
+      // /gizlilik burada engellenmez: Google sayfadaki noindex etiketini ancak tarayabilirse görür.
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

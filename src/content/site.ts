@@ -107,6 +107,7 @@ export const roles: RoleContent[] = [
   },
 ];
 
+/** `text` içinde [etiket](/yol) yazımı site içi bağlantı olur. */
 export type BlogSection = { heading: string; text: string };
 
 export type BlogPost = {
@@ -115,7 +116,10 @@ export type BlogPost = {
   title: string;
   text: string;
   sections: BlogSection[];
-  source?: string;
+  source: { label: string; url: string };
+  /** YYYY-AA-GG */
+  published: string;
+  updated: string;
   cta: { label: string; type: RoleKey };
 };
 
@@ -131,7 +135,7 @@ export const blog = {
       sections: [
         {
           heading: "Mağazadan videoya",
-          text: "Bir termos markası düşün. Müşterinin merak ettiği ilk şeylerden biri, termosun çantada akıtıp akıtmadığı. Ürün sayfasında kapasite, kapak tipi ve bakım bilgilerini verirsin. Creator ise bir videoda kapağı kapatıp termosu ters çevirerek ürünün kullanımını gösterebilir. İzleyici videodaki ürün bağlantısından ayrıntılara ulaşır.",
+          text: "Bir termos markası düşün. Müşterinin merak ettiği ilk şeylerden biri, termosun çantada akıtıp akıtmadığı. Ürün sayfasında kapasite, kapak tipi ve bakım bilgilerini verirsin. Creator ise bir videoda kapağı kapatıp termosu ters çevirerek ürünün kullanımını gösterebilir. İzleyici videodaki ürün bağlantısından ayrıntılara ulaşır. Aynı deneme [canlı yayında](/blog/live-shopping-yayini-nasil-planlanir) da yapılabilir.",
         },
         {
           heading: "Creator’a nasıl bir brief verilir?",
@@ -147,10 +151,15 @@ export const blog = {
         },
         {
           heading: "Hangi ürünler creator iş birliğine uygun?",
-          text: "Kullanımı kamerada gösterilebilen ürünler iş birliğinde daha rahat anlatılır: bir deneme, bir karşılaştırma ya da önce-sonra gibi. Termosta kapağın sızdırmazlığını göstermek buna örnektir. Tek cümleyle anlatılamayan ya da yalnızca etiketten anlaşılan ürünlerde önce neyin gösterilebileceğini düşün, sonra creator’la konuş.",
+          text: "Kullanımı kamerada gösterilebilen ürünler iş birliğinde daha rahat anlatılır: bir deneme, bir karşılaştırma ya da önce-sonra gibi. Termosta kapağın sızdırmazlığını göstermek buna örnektir. Tek cümleyle anlatılamayan ya da yalnızca etiketten anlaşılan ürünlerde önce neyin gösterilebileceğini düşün, sonra creator’la konuş. Creator’ın videoyu nasıl hazırladığını [affiliate rehberinde](/blog/tiktok-shop-affiliate-ile-komisyon-kazanmak) okuyabilirsin.",
         },
       ],
-      source: "TikTok Shop — Satıcı merkezi",
+      source: {
+        label: "TikTok Shop, creator’larla hedefli iş birliği",
+        url: "https://ads.tiktok.com/resources/help/article/about-target-collaborations-in-seller-center?lang=en",
+      },
+      published: "2026-12-22",
+      updated: "2026-12-23",
       cta: { label: "Marka başvurusunu incele", type: "brand" },
     },
     {
@@ -165,7 +174,7 @@ export const blog = {
         },
         {
           heading: "Ürün bağlantısını kontrol et",
-          text: "Çektiğin ürünün adı, hacmi ve çeşidi ile bağladığın ürünün eşleşmesine dikkat et. Aynı serinin iki serumu birbirine çok benzeyebilir, videoda hangisini kullandığını açıkça söyle. İş birliğini izleyicinin anlayacağı şekilde belirt ve yalnızca kendi deneyiminle veya ürün bilgisiyle destekleyebildiğin özellikleri anlat.",
+          text: "Çektiğin ürünün adı, hacmi ve çeşidi ile bağladığın ürünün eşleşmesine dikkat et. Aynı serinin iki serumu birbirine çok benzeyebilir, videoda hangisini kullandığını açıkça söyle. İş birliğini izleyicinin anlayacağı şekilde belirt ve yalnızca kendi deneyiminle veya ürün bilgisiyle destekleyebildiğin özellikleri anlat. Markanın sana ne iletmesi gerektiğini [marka rehberinde](/blog/markalar-icin-tiktok-shop-nasil-calisir) bulabilirsin.",
         },
         {
           heading: "Komisyon hangi aşamada oluşur?",
@@ -173,14 +182,19 @@ export const blog = {
         },
         {
           heading: "İlk videoyu nasıl kurarsın?",
-          text: "Tek ürün, tek mesaj. Videoyu izleyicinin sorusuyla aç, ürünü hemen kamerada göster ve denemeyi uzatmadan sonuca git. Ürün bağlantısının nerede olduğunu videoda kısaca belirt. Üç ürünü bir videoya doldurmak yerine her biri için ayrı, kısa bir video çekmek hem izleyiciyi hem de senin sonuçları okumanı kolaylaştırır.",
+          text: "Tek ürün, tek mesaj. Videoyu izleyicinin sorusuyla aç, ürünü hemen kamerada göster ve denemeyi uzatmadan sonuca git. Ürün bağlantısının nerede olduğunu videoda kısaca belirt. Üç ürünü bir videoya doldurmak yerine her biri için ayrı, kısa bir video çekmek hem izleyicinin işini hem de senin sonuçları okumanı kolaylaştırır. Ürünü canlı göstermek istersen [LIVE Shopping rehberine](/blog/live-shopping-yayini-nasil-planlanir) göz at.",
         },
         {
           heading: "Sık yapılan hatalar",
           text: "Ürünü denemeden “lekeleri kesin geçirir” gibi kesin ifadeler kullanmak, markanın vermediği garantileri anlatmak, iş birliğini belirtmemek ve videoda gösterilenden farklı bir ürünü bağlamak en sık yapılan hatalardır. Bunlar hem izleyicinin güvenini hem de iş birliğinin devamını zedeler.",
         },
       ],
-      source: "TikTok Shop — Creator programı",
+      source: {
+        label: "TikTok Shop, creator uygunluk koşulları (ABD)",
+        url: "https://seller-us.tiktok.com/university/essay?knowledge_id=6939143037667118&lang=en",
+      },
+      published: "2026-12-22",
+      updated: "2026-12-23",
       cta: { label: "Creator başvurusunu incele", type: "creator" },
     },
     {
@@ -199,7 +213,7 @@ export const blog = {
         },
         {
           heading: "Yayına sonradan gelenleri dahil et",
-          text: "Yeni katılanlar ilk denemeyi kaçırabilir. Ara sıra ürünü ve denediğin özelliği tek cümlede hatırlat. Yayından sonra tekrarlanan soruları not et. Bunlar bir sonraki kısa video için konu, marka için de ürün sayfasına eklenebilecek açıklamalardır.",
+          text: "Yeni katılanlar ilk denemeyi kaçırabilir. Ara sıra ürünü ve denediğin özelliği tek cümlede hatırlat. Yayından sonra tekrarlanan soruları not et. Bunlar bir sonraki kısa video için konu, marka için de [ürün sayfasına](/blog/markalar-icin-tiktok-shop-nasil-calisir) eklenebilecek açıklamalardır.",
         },
         {
           heading: "Yayından önce hazırlık",
@@ -207,10 +221,15 @@ export const blog = {
         },
         {
           heading: "Yayın akışı için bir iskelet",
-          text: "Açılışta konuyu ve ürünü tanıt. Sonra denemeyi yap ve sonucu göster. Ardından izleyicilerin sorularını yanıtla. Yayını kapatırken ürünü ve nereden ulaşılacağını bir kez daha hatırlat. Süreleri ürününe göre ayarla. Önemli olan her bölümün tek bir amacı olması.",
+          text: "Açılışta konuyu ve ürünü tanıt. Sonra denemeyi yap ve sonucu göster. Ardından izleyicilerin sorularını yanıtla. Yayını kapatırken ürünü ve nereden ulaşılacağını bir kez daha hatırlat. Süreleri ürününe göre ayarla. Önemli olan her bölümün tek bir amacı olması. Yayından gelen satışlarda komisyonun nasıl oluştuğunu [affiliate rehberinde](/blog/tiktok-shop-affiliate-ile-komisyon-kazanmak) anlattık.",
         },
       ],
-      source: "TikTok Shop — LIVE Shopping",
+      source: {
+        label: "TikTok Shop, LIVE yayınlarına başlangıç rehberi",
+        url: "https://seller.tiktok.com/uk/blog/what-are-tiktok-shop-lives-a-beginner-s-guide-to-understanding-tiktok-shop-live/10023261",
+      },
+      published: "2026-12-22",
+      updated: "2026-12-23",
       cta: { label: "Creator başvurusunu incele", type: "creator" },
     },
   ] satisfies BlogPost[],
@@ -222,6 +241,14 @@ export const faq = {
     {
       q: "Affiliate modeli nasıl çalışır?",
       a: "Creator, ürün bağlantısı içeren video veya canlı yayın üzerinden gerçekleşen uygun satışlardan komisyon kazanabilir. Oran ve koşullar ürüne ve kampanyaya göre değişir.",
+    },
+    {
+      q: "TikTok Shop Türkiye’de kullanılabiliyor mu?",
+      a: "Aralık 2026 itibarıyla Türkiye, TikTok Shop’un satıcı kaydı açtığı ülkeler arasında yer almıyor. Mağaza, desteklenen pazarlarda ve o pazarın koşullarına göre açılıyor. Liste zamanla değişebilir, güncel durumu TikTok Shop’un kendi satıcı sayfasından kontrol edebilirsin.",
+    },
+    {
+      q: "Affiliate creator olmak için kaç takipçi gerekir?",
+      a: "Sınır pazara göre değişir. TikTok Shop’un ABD kurallarında affiliate creator için en az 1.000 takipçi isteniyor. Başvurmadan önce kendi pazarının güncel koşullarına bak.",
     },
     {
       q: "Türkiye veya MENA’dan başvurabilir miyim?",

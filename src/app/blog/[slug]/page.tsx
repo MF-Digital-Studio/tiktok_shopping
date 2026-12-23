@@ -1,15 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { tiktokSans } from "../../fonts";
-import { blog } from "@/content/site";
+import { blog, brand } from "@/content/site";
 import { En } from "../../en";
 import { SiteFooter, SiteHeader } from "../../chrome";
+import { LinkedText } from "../../linked-text";
 import { PostArt } from "../../post-art";
 import { PostCard } from "../../post-card";
 import { openGraph } from "@/lib/seo";
 import { JsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/analytics";
 import { bodyFont, darkDots, display, sticker } from "../../ui";
+
+const dateFormat = new Intl.DateTimeFormat("tr", { dateStyle: "long", timeZone: "UTC" });
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -56,6 +59,9 @@ export default async function BlogPost({ params }: Props) {
               headline: post.title,
               description: post.text,
               inLanguage: "tr",
+              datePublished: post.published,
+              dateModified: post.updated,
+              author: { "@type": "Organization", name: brand, url: `${SITE_URL}/` },
               mainEntityOfPage: url,
               url,
             },
@@ -110,15 +116,29 @@ export default async function BlogPost({ params }: Props) {
                 >
                   {s.heading}
                 </h2>
-                <p className="mt-4 leading-relaxed">{s.text}</p>
+                <p className="mt-4 leading-relaxed">
+                  <LinkedText text={s.text} />
+                </p>
               </section>
             ))}
-            {post.source && (
-              <p className="mt-8 border-t-2 border-dashed border-[#010101]/40 pt-4 text-sm">
+            <div className="mt-8 border-t-2 border-dashed border-[#010101]/40 pt-4 text-sm">
+              <p>
                 <span className="font-bold">Kaynak · </span>
-                {post.source}
+                <a
+                  href={post.source.url}
+                  target="_blank"
+                  rel="noopener"
+                  className="underline underline-offset-4 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#25F4EE]"
+                >
+                  {post.source.label}
+                </a>{" "}
+                (İngilizce)
               </p>
-            )}
+              <p className="mt-1">
+                <span className="font-bold">Güncellendi · </span>
+                <time dateTime={post.updated}>{dateFormat.format(new Date(post.updated))}</time>
+              </p>
+            </div>
           </div>
 
           <Link

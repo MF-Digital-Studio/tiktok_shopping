@@ -6,13 +6,13 @@ import { GSC_CODE, SITE_URL } from "@/lib/analytics";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   ...(GSC_CODE ? { verification: { google: GSC_CODE } } : {}),
-  title: "TikTok Shop Ajans",
+  title: "TikTok Shop Ajansı | Marka ve Creator Başvurusu",
   applicationName: "TikTok Shop Ajans",
   openGraph: {
     type: "website",
     locale: "tr_TR",
     siteName: "TikTok Shop Ajans",
-    title: "TikTok Shop Ajans",
+    title: "TikTok Shop Ajansı | Marka ve Creator Başvurusu",
     description:
       "TikTok Shop’ta marka olarak satış yapmak ya da creator olarak komisyon kazanmak için başvur.",
   },
