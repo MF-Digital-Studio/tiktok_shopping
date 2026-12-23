@@ -28,7 +28,7 @@ export const notice: { title: string; intro: string; sections: LegalSection[] } 
       heading: "Hangi verilerini işliyoruz?",
       items: [
         "Ad soyad ve e-posta adresin.",
-        "Formda verdiğin bilgiler: marka adı (Marka başvurusunda), hedef satış pazarı ve ürün veya içerik kategorisi.",
+        "Formda verdiğin bilgiler: hedef satış pazarı ve ürün veya içerik kategorisi; marka başvurusunda marka adı ve istersen web sitesi veya mağaza linki; creator başvurusunda TikTok kullanıcı adı ve takipçi aralığı.",
         "Siteyi barındıran sunucuların teknik kayıtları (IP adresi, tarih ve saat, tarayıcı bilgisi).",
       ],
     },

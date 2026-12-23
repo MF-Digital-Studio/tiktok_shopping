@@ -5,7 +5,12 @@ export type FormType = "brand" | "creator";
 export type FieldDef = {
   name: string;
   label: string;
-  type: "text" | "email";
+  type: "text" | "email" | "select";
+  /** Yalnızca `select` için. Sunucu da bu listeyle doğrular. */
+  options?: string[];
+  /** Boş bırakılabilir; etikette belirtilir. */
+  optional?: boolean;
+  inputMode?: "url";
   placeholder?: string;
   autoComplete?: string;
   autoCapitalize?: "none" | "words";
@@ -61,6 +66,17 @@ export const formDefs: Record<FormType, FormDef> = {
         autoComplete: "organization",
         maxLength: 120,
       },
+      {
+        name: "link",
+        label: "Web sitesi / mağaza",
+        type: "text",
+        inputMode: "url",
+        autoComplete: "url",
+        autoCapitalize: "none",
+        placeholder: "Örn. markan.com",
+        optional: true,
+        maxLength: 300,
+      },
       market,
       {
         name: "category",
@@ -78,6 +94,22 @@ export const formDefs: Record<FormType, FormDef> = {
     fields: [
       name,
       email,
+      {
+        name: "tiktok",
+        label: "TikTok kullanıcı adı",
+        type: "text",
+        autoCapitalize: "none",
+        placeholder: "@kullaniciadi",
+        maxLength: 120,
+      },
+      {
+        name: "followers",
+        label: "Takipçi sayısı",
+        type: "select",
+        placeholder: "Aralık seç",
+        options: ["1.000’den az", "1.000 – 10.000", "10.000 – 50.000", "50.000 – 250.000", "250.000’den fazla"],
+        maxLength: 40,
+      },
       market,
       {
         name: "category",
@@ -99,6 +131,6 @@ export const formCopy = {
   again: "Yeni başvuru",
   close: "Ana sayfaya dön",
   errorGeneric: "Gönderilemedi. Biraz sonra tekrar dene.",
-  errorRequired: "Tüm alanları doldur.",
+  errorRequired: "Zorunlu alanları doldur.",
   errorEmail: "E-posta adresini kontrol et.",
 };

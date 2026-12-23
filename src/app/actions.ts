@@ -37,7 +37,9 @@ export async function submitApplication(
 
   for (const field of def.fields) {
     const value = values[field.name];
-    if (!value || value.length > field.maxLength) {
+    const missing = !value && !field.optional;
+    const unknownOption = value !== "" && field.options && !field.options.includes(value);
+    if (missing || unknownOption || value.length > field.maxLength) {
       return { status: "error", message: formCopy.errorRequired, values };
     }
   }
@@ -60,7 +62,9 @@ export async function submitApplication(
   const { html, text } = renderApplicationEmail({
     kind: type,
     title: def.title,
-    fields: def.fields.map((f) => ({ label: f.label, value: values[f.name] })),
+    fields: def.fields
+      .filter((f) => values[f.name] !== "")
+      .map((f) => ({ label: f.label, value: values[f.name] })),
     replyTo: values.email,
   });
   const response = await fetch("https://api.resend.com/emails", {

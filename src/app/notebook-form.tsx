@@ -7,6 +7,7 @@ import {
   type FormType,
 } from "@/content/forms";
 import { submitApplication, type FormState } from "./actions";
+import { En } from "./en";
 import { display, sticker } from "./ui";
 
 const accent: Record<FormType, string> = {
@@ -37,6 +38,9 @@ const cardShadow: Record<FormType, string> = {
   brand: "shadow-[5px_5px_0_#FE2C55]",
   creator: "shadow-[5px_5px_0_#25F4EE]",
 };
+
+const fieldClass =
+  "mt-1 block h-12 w-full scroll-mt-28 scroll-mb-10 rounded-none border-0 border-b-2 border-[#010101]/70 bg-transparent px-1 text-base placeholder:text-[#010101]/45 focus:border-[#FE2C55] focus:bg-[#25F4EE]/40 focus:outline-none";
 
 const initialState: FormState = { status: "idle" };
 
@@ -170,20 +174,45 @@ export function NotebookForm({ type, onClose }: Props) {
           {def.fields.map((field, i) => (
             <label key={field.name} className="block">
               <span className="text-xs font-bold tracking-wider uppercase">
-                {field.label}
+                <En>{field.label}</En>
               </span>
-              <input
-                name={field.name}
-                type={field.type}
-                required
-                maxLength={field.maxLength}
-                placeholder={field.placeholder}
-                autoComplete={field.autoComplete}
-                autoCapitalize={field.autoCapitalize}
-                enterKeyHint={i === def.fields.length - 1 ? "send" : undefined}
-                defaultValue={state.values?.[field.name]}
-                className="mt-1 block h-12 w-full scroll-mt-28 scroll-mb-10 rounded-none border-0 border-b-2 border-[#010101]/70 bg-transparent px-1 text-base placeholder:text-[#010101]/45 focus:border-[#FE2C55] focus:bg-[#25F4EE]/40 focus:outline-none"
-              />
+              {field.optional && (
+                <span className="ml-2 text-xs text-[#010101]/60">isteğe bağlı</span>
+              )}
+              {field.type === "select" ? (
+                <select
+                  // Gönderim hatasında React seçimi sıfırlamasın.
+                  key={state.values?.[field.name]}
+                  name={field.name}
+                  required={!field.optional}
+                  defaultValue={state.values?.[field.name] ?? ""}
+                  className={fieldClass}
+                >
+                  <option value="" disabled>
+                    {field.placeholder}
+                  </option>
+                  {field.options?.map((o) => (
+                    <option key={o} value={o}>
+                      {o}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  name={field.name}
+                  type={field.type}
+                  required={!field.optional}
+                  maxLength={field.maxLength}
+                  placeholder={field.placeholder}
+                  autoComplete={field.autoComplete}
+                  autoCapitalize={field.autoCapitalize}
+                  inputMode={field.inputMode}
+                  spellCheck={field.autoCapitalize === "none" ? false : undefined}
+                  enterKeyHint={i === def.fields.length - 1 ? "send" : undefined}
+                  defaultValue={state.values?.[field.name]}
+                  className={fieldClass}
+                />
+              )}
             </label>
           ))}
 
