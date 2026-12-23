@@ -41,7 +41,7 @@ export function ApplyHero({
     return () => window.clearTimeout(id);
   }, [closing]);
 
-  function open(type: FormType, el: HTMLButtonElement | null) {
+  function open(type: FormType, el: HTMLElement | null) {
     lastTrigger.current =
       el ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     if (!inHistory.current) {
@@ -89,12 +89,26 @@ export function ApplyHero({
       const type = (e as CustomEvent).detail;
       if (isType(type)) open(type, null);
     }
+    // Ana sayfadayken "/#basvuru-…" bağlantıları sayfayı yeniden kurmaz; formu burada açarız.
+    function onLink(e: MouseEvent) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target instanceof Element ? e.target.closest("a[href^='/#basvuru-']") : null;
+      const type = link?.getAttribute("href")?.replace("/#basvuru-", "");
+      if (!isType(type)) return;
+      e.preventDefault();
+      if (window.matchMedia("(min-width: 768px)").matches) window.scrollTo({ top: 0 });
+      open(type, link as HTMLElement);
+    }
+    window.addEventListener("click", onLink, true);
     window.addEventListener("open-application", onOpen);
     const fromHash = window.location.hash.replace("#basvuru-", "");
     if (window.location.hash.startsWith("#basvuru-") && isType(fromHash)) {
       window.setTimeout(() => open(fromHash, null), 0);
     }
-    return () => window.removeEventListener("open-application", onOpen);
+    return () => {
+      window.removeEventListener("click", onLink, true);
+      window.removeEventListener("open-application", onOpen);
+    };
   }, []);
 
   const locked = choice !== null;

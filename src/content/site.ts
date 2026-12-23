@@ -235,6 +235,9 @@ export const faq = {
 };
 
 export const footer = {
-  left: "tiktokshopbasvuru.com · Bağımsız ajans başvuru taslağı",
-  right: "TikTok kaynakları",
+  title: ["Markan mı var,", "kitlen mi?"],
+  brandCta: "Marka olarak başvur",
+  creatorCta: "Creator olarak başvur",
+  domain: "tiktokshopbasvuru.com",
+  note: "Bağımsız bir ajans sitesidir, TikTok’un resmî sitesi değildir.",
 };

@@ -120,7 +120,7 @@ export function CookieSettingsLink() {
     <button
       type="button"
       onClick={reset}
-      className="underline underline-offset-4 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#010101]"
+      className="py-1.5 font-medium decoration-2 underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
     >
       Çerez tercihleri
     </button>
