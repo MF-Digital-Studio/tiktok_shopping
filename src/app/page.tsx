@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { tiktokSans } from "./fonts";
 import Link from "next/link";
-import { blog, faq, hero, roles } from "@/content/site";
+import { blog, faq, hero, roles, type RoleKey } from "@/content/site";
 import { ApplyHero } from "./apply-hero";
 import { SiteFooter, SiteHeader } from "./chrome";
 import { En } from "./en";
+import { HomeContent } from "./home-content";
 import { FaqArt } from "./faq-art";
 import { PostCard } from "./post-card";
 import { RoleExplainer } from "./role-explainer";
@@ -14,6 +15,12 @@ import { brand } from "@/content/site";
 import { bodyFont, darkDots, display, sticker } from "./ui";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+// Yalnızca bir tarafı ilgilendiren öğeler diğer seçimde gizlenir.
+const onlyFor: Record<RoleKey, string> = {
+  brand: "group-data-[view=creator]/home:hidden",
+  creator: "group-data-[view=brand]/home:hidden",
+};
 
 export default function SertPalet() {
   return (
@@ -54,21 +61,24 @@ export default function SertPalet() {
         />
       </section>
 
+      <HomeContent>
       <main className={`overflow-x-clip border-t-2 border-[#FFFFFF]/30 [--sh:#FE2C55] ${darkDots}`}>
         <div className="mx-auto max-w-6xl px-5">
-          <section id="nedir" className="py-16">
+          <section id="nedir" className="py-16 group-data-[view=faq]/home:hidden">
             <RoleExplainer roles={roles} />
           </section>
 
-          <section id="blog" className="border-t-2 border-[#FFFFFF]/30 py-16">
+          <section id="blog" className="border-t-2 border-[#FFFFFF]/30 py-16 group-data-[view=faq]/home:hidden">
             <h2
               className={`${display} ${sticker} mb-10 inline-block -rotate-1 bg-[#FE2C55] px-4 py-1 text-4xl shadow-[5px_5px_0_#FFFFFF] md:text-5xl`}
             >
               <En>{blog.title}</En>
             </h2>
-            <div className="grid gap-7 md:grid-cols-3">
+            <div className="grid max-w-4xl gap-7 md:grid-cols-2">
               {blog.posts.map((post, i) => (
-                <PostCard key={post.slug} post={post} index={i} />
+                <div key={post.slug} className={post.only && onlyFor[post.only]}>
+                  <PostCard post={post} index={i} />
+                </div>
               ))}
             </div>
             <Link
@@ -79,7 +89,7 @@ export default function SertPalet() {
             </Link>
           </section>
 
-          <section id="sss" className="pb-20">
+          <section id="sss" tabIndex={-1} className="scroll-mt-8 pb-20 outline-none group-data-[view=faq]/home:pt-16">
             <h2
               className={`${display} ${sticker} mb-8 inline-block rotate-1 bg-[#25F4EE] px-4 py-1 text-4xl shadow-[5px_5px_0_#FFFFFF] md:text-5xl`}
             >
@@ -111,6 +121,7 @@ export default function SertPalet() {
       </main>
 
       <SiteFooter />
+      </HomeContent>
     </div>
   );
 }

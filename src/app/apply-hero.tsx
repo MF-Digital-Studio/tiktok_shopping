@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormType } from "@/content/forms";
 import { En } from "./en";
+import { chooseRole, isHomeReload } from "./home-content";
 import { NotebookForm } from "./notebook-form";
 import { dots, display, sticker } from "./ui";
 
@@ -102,7 +103,7 @@ export function ApplyHero({
     window.addEventListener("click", onLink, true);
     window.addEventListener("open-application", onOpen);
     const fromHash = window.location.hash.replace("#basvuru-", "");
-    if (window.location.hash.startsWith("#basvuru-") && isType(fromHash)) {
+    if (window.location.hash.startsWith("#basvuru-") && isType(fromHash) && !isHomeReload()) {
       window.setTimeout(() => open(fromHash, null), 0);
     }
     return () => {
@@ -118,7 +119,7 @@ export function ApplyHero({
       <button
         type="button"
         inert={locked}
-        onClick={(e) => open("brand", e.currentTarget)}
+        onClick={() => chooseRole("brand")}
         className={`group relative order-1 flex min-w-0 flex-1 shrink-0 flex-col items-start justify-end overflow-hidden bg-[#FE2C55] p-6 text-left text-[#010101] transition-[flex-grow] duration-500 hover:flex-[1.5] focus-visible:flex-[1.5] focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-[#010101] motion-reduce:transition-none md:p-10 ${dots}`}
       >
         <span
@@ -134,14 +135,14 @@ export function ApplyHero({
         <span
           className={`${sticker} mt-4 inline-block w-fit -rotate-2 bg-[#FFFFFF] px-3 py-1.5 text-sm font-bold group-hover:rotate-0`}
         >
-          Marka başvurusunu aç →
+          Markalar için neler var? ↓
         </span>
       </button>
 
       <button
         type="button"
         inert={locked}
-        onClick={(e) => open("creator", e.currentTarget)}
+        onClick={() => chooseRole("creator")}
         className={`group relative order-3 flex min-w-0 flex-1 shrink-0 flex-col items-start justify-end overflow-hidden bg-[#25F4EE] p-6 text-left text-[#010101] transition-[flex-grow] duration-500 hover:flex-[1.5] focus-visible:flex-[1.5] focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-[#25F4EE] motion-reduce:transition-none md:items-end md:p-10 md:text-right ${dots}`}
       >
         <span
@@ -157,7 +158,7 @@ export function ApplyHero({
         <span
           className={`${sticker} mt-4 inline-block w-fit rotate-2 bg-[#FFFFFF] px-3 py-1.5 text-sm font-bold group-hover:rotate-0`}
         >
-          Creator başvurusunu aç →
+          Creator’lar için neler var? ↓
         </span>
       </button>
 

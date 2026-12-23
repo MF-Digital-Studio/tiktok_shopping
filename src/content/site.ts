@@ -121,6 +121,8 @@ export type BlogPost = {
   published: string;
   updated: string;
   cta: { label: string; type: RoleKey };
+  /** Ana sayfada hangi tarafa gösterilir; yoksa ikisine de. */
+  only?: RoleKey;
 };
 
 export const blog = {
@@ -161,6 +163,7 @@ export const blog = {
       published: "2026-12-22",
       updated: "2026-12-23",
       cta: { label: "Marka başvurusunu incele", type: "brand" },
+      only: "brand",
     },
     {
       slug: "tiktok-shop-affiliate-ile-komisyon-kazanmak",
@@ -196,6 +199,7 @@ export const blog = {
       published: "2026-12-22",
       updated: "2026-12-23",
       cta: { label: "Creator başvurusunu incele", type: "creator" },
+      only: "creator",
     },
     {
       slug: "live-shopping-yayini-nasil-planlanir",
@@ -247,8 +251,8 @@ export const faq = {
       a: "Sınır pazara göre değişir. TikTok Shop’un ABD kurallarında affiliate creator için en az 1.000 takipçi isteniyor. Başvurmadan önce kendi pazarının güncel koşullarına bak.",
     },
     {
-      q: "Türkiye veya MENA’dan başvurabilir miyim?",
-      a: "İlgi formunda bulunduğun ülkeyi paylaşabilirsin. TikTok Shop’a katılım ve uygulama içi satış imkânı hedef pazara ve platformun uygunluk koşullarına bağlıdır. Ajans başvurusu mağaza açılışı veya platform kabulü sağlamaz.",
+      q: "Türkiye’den başvurabilir miyim?",
+      a: "Evet, başvurabilirsin. TikTok Shop’a katılım ve uygulama içi satış imkânı hedef pazara ve platformun uygunluk koşullarına bağlıdır. Ajans başvurusu mağaza açılışı veya platform kabulü sağlamaz.",
     },
     {
       q: "LIVE Shopping’de creator ne yapar?",

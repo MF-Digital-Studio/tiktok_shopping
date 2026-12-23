@@ -1,13 +1,14 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import {
   formCopy,
   formDefs,
+  MULTI_SEPARATOR,
   type FormType,
 } from "@/content/forms";
+import { FormField } from "./form-field";
 import { submitApplication, type FormState } from "./actions";
-import { En } from "./en";
 import { display, sticker } from "./ui";
 
 const accent: Record<FormType, string> = {
@@ -39,10 +40,32 @@ const cardShadow: Record<FormType, string> = {
   creator: "shadow-[5px_5px_0_#25F4EE]",
 };
 
-const fieldClass =
-  "mt-1 block h-12 w-full scroll-mt-28 scroll-mb-10 rounded-none border-0 border-b-2 border-[#010101]/70 bg-transparent px-1 text-base placeholder:text-[#010101]/45 focus:border-[#FE2C55] focus:bg-[#25F4EE]/40 focus:outline-none";
+// Uzun form yanlışlıkla kapanırsa yazılanlar sayfa açık kaldıkça bellekte durur.
+const drafts: Partial<Record<FormType, Record<string, string>>> = {};
+
+function readValues(form: HTMLFormElement): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [key, value] of new FormData(form)) {
+    if (typeof value !== "string" || key.startsWith("$")) continue;
+    out[key] = key in out ? out[key] + MULTI_SEPARATOR + value : value;
+  }
+  return out;
+}
 
 const initialState: FormState = { status: "idle" };
+
+function noticeLink(label: string) {
+  return (
+    <a
+      href="/gizlilik"
+      target="_blank"
+      rel="noopener"
+      className="font-bold underline decoration-[#FE2C55] decoration-2 underline-offset-2"
+    >
+      {label}
+    </a>
+  );
+}
 
 type Props = {
   type: FormType;
@@ -55,6 +78,8 @@ export function NotebookForm({ type, onClose }: Props) {
     submitApplication,
     initialState,
   );
+  const [draft] = useState(() => drafts[type]);
+  const values = state.values ?? draft;
   const headingRef = useRef<HTMLHeadingElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
 
@@ -64,11 +89,12 @@ export function NotebookForm({ type, onClose }: Props) {
 
   useEffect(() => {
     if (state.status === "success") {
+      delete drafts[type];
       // Gönder düğmesi aşağıda; onay ekranı baştan görünsün.
       statusRef.current?.closest("[role=dialog]")?.scrollTo({ top: 0 });
       statusRef.current?.focus({ preventScroll: true });
     }
-  }, [state.status]);
+  }, [state.status, type]);
 
   return (
     <div className="relative mx-auto w-full max-w-2xl px-6 pt-4 pb-10 pl-[4.25rem] md:py-12 md:pl-20 [--sh:#010101]">
@@ -121,7 +147,9 @@ export function NotebookForm({ type, onClose }: Props) {
               {def.subject}
             </p>
             {state.values?.name && (
-              <p className="mt-2 text-lg font-bold">{state.values.name}</p>
+              <p className="mt-2 text-lg font-bold">
+                {[state.values.name, state.values.surname].filter(Boolean).join(" ")}
+              </p>
             )}
             {state.values?.email && (
               <p className="text-sm break-all">{state.values.email}</p>
@@ -151,7 +179,13 @@ export function NotebookForm({ type, onClose }: Props) {
           </button>
         </div>
       ) : (
-        <form action={formAction} className="grid gap-5">
+        <form
+          action={formAction}
+          onChange={(e) => {
+            drafts[type] = readValues(e.currentTarget);
+          }}
+          className="grid gap-5"
+        >
           <input type="hidden" name="type" value={type} />
           <div className="sr-only" aria-hidden="true">
             <label>
@@ -171,49 +205,33 @@ export function NotebookForm({ type, onClose }: Props) {
             <p className="mt-3 text-sm">{def.intro}</p>
           </div>
 
-          {def.fields.map((field, i) => (
-            <label key={field.name} className="block">
-              <span className="text-xs font-bold tracking-wider uppercase">
-                <En>{field.label}</En>
-              </span>
-              {field.optional && (
-                <span className="ml-2 text-xs text-[#010101]/60">isteğe bağlı</span>
+          <p className="text-xs text-[#010101]/70">
+            <span aria-hidden="true">*</span> işaretli alanlar zorunludur.
+          </p>
+
+          {def.sections.map((section, i) => (
+            <div key={section.title ?? i} className="grid gap-5">
+              {section.title && (
+                <div className={i ? "mt-6" : ""}>
+                  <h3 className={`${display} flex items-center gap-3 text-xl md:text-2xl`}>
+                    <span
+                      className={`grid size-8 shrink-0 -rotate-3 place-items-center border-2 border-[#010101] text-base ${accent[type]}`}
+                    >
+                      {i + 1}
+                    </span>
+                    {section.title}
+                  </h3>
+                  {section.note && <p className="mt-1.5 text-sm">{section.note}</p>}
+                </div>
               )}
-              {field.type === "select" ? (
-                <select
-                  // Gönderim hatasında React seçimi sıfırlamasın.
-                  key={state.values?.[field.name]}
-                  name={field.name}
-                  required={!field.optional}
-                  defaultValue={state.values?.[field.name] ?? ""}
-                  className={fieldClass}
-                >
-                  <option value="" disabled>
-                    {field.placeholder}
-                  </option>
-                  {field.options?.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <input
-                  name={field.name}
-                  type={field.type}
-                  required={!field.optional}
-                  maxLength={field.maxLength}
-                  placeholder={field.placeholder}
-                  autoComplete={field.autoComplete}
-                  autoCapitalize={field.autoCapitalize}
-                  inputMode={field.inputMode}
-                  spellCheck={field.autoCapitalize === "none" ? false : undefined}
-                  enterKeyHint={i === def.fields.length - 1 ? "send" : undefined}
-                  defaultValue={state.values?.[field.name]}
-                  className={fieldClass}
-                />
-              )}
-            </label>
+              <div
+                className={`grid gap-5 ${section.compact ? "grid-cols-2" : "md:grid-cols-2"} md:gap-x-6`}
+              >
+                {section.fields.map((field) => (
+                  <FormField key={field.name} field={field} value={values?.[field.name]} />
+                ))}
+              </div>
+            </div>
           ))}
 
           {state.status === "error" && (
@@ -222,18 +240,26 @@ export function NotebookForm({ type, onClose }: Props) {
             </p>
           )}
 
-          <p className="max-w-md text-xs leading-relaxed">
-            Bilgilerin yalnızca başvurunu değerlendirmek için işlenir.{" "}
-            <a
-              href="/gizlilik"
-              target="_blank"
-              rel="noopener"
-              className="font-bold underline decoration-[#FE2C55] decoration-2 underline-offset-2"
-            >
-              Aydınlatma metnini
-            </a>{" "}
-            okuyabilirsin.
-          </p>
+          {def.requireNotice ? (
+            <label className="flex max-w-md cursor-pointer items-start gap-3 text-sm leading-relaxed">
+              <input
+                type="checkbox"
+                name="notice"
+                required
+                defaultChecked={values?.notice === "on" || state.status === "error"}
+                className="mt-0.5 size-6 shrink-0 scroll-mt-28 accent-[#010101] focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#FE2C55]"
+              />
+              <span>
+                {noticeLink("Aydınlatma metnini")} okudum. Bilgilerimin başvurumu değerlendirmek ve iş
+                birliğini planlamak için işleneceğini biliyorum. *
+              </span>
+            </label>
+          ) : (
+            <p className="max-w-md text-xs leading-relaxed">
+              Bilgilerin yalnızca başvurunu değerlendirmek için işlenir.{" "}
+              {noticeLink("Aydınlatma metnini")} okuyabilirsin.
+            </p>
+          )}
 
           <div>
             <button

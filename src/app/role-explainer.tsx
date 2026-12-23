@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import type { RoleContent, RoleKey } from "@/content/site";
 import { En } from "./en";
+import { chooseRole } from "./home-content";
 import { PhoneDemo } from "./phone-demo";
 import { VideoEmbed } from "./video-embed";
 import { display, sticker } from "./ui";
@@ -21,43 +21,17 @@ function openApplication(type: RoleKey) {
   window.dispatchEvent(new CustomEvent("open-application", { detail: type }));
 }
 
-export function RoleExplainer({ roles }: { roles: RoleContent[] }) {
-  const [active, setActive] = useState<RoleKey>(roles[0].key);
+// Hangi rolün göründüğünü HomeContent belirler.
+const visible: Record<RoleKey, string> = {
+  brand: "hidden group-data-[view=brand]/home:block",
+  creator: "hidden group-data-[view=creator]/home:block",
+};
 
+export function RoleExplainer({ roles }: { roles: RoleContent[] }) {
   return (
     <div className="[--sh:#FFFFFF]">
-      <div role="tablist" aria-label="Kimin için?" className="mb-10 flex flex-wrap gap-4">
-        {roles.map((r, i) => {
-          const on = r.key === active;
-          return (
-            <button
-              key={r.key}
-              type="button"
-              role="tab"
-              id={`tab-${r.key}`}
-              aria-selected={on}
-              aria-controls={`panel-${r.key}`}
-              onClick={() => setActive(r.key)}
-              className={`${sticker} ${display} px-5 py-2 text-xl ${i ? "rotate-1" : "-rotate-1"} ${
-                on
-                  ? `${accent[r.key]} shadow-[5px_5px_0_#FFFFFF]`
-                  : "bg-[#010101] !text-[#FFFFFF] !border-[#FFFFFF] shadow-none"
-              } focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#FFFFFF]`}
-            >
-              {r.tab}
-            </button>
-          );
-        })}
-      </div>
-
       {roles.map((r) => (
-        <div
-          key={r.key}
-          role="tabpanel"
-          id={`panel-${r.key}`}
-          aria-labelledby={`tab-${r.key}`}
-          hidden={r.key !== active}
-        >
+        <div key={r.key} className={visible[r.key]}>
           <p
             className={`${sticker} mb-4 block w-fit -rotate-2 rounded-full ${accent[r.key]} px-3 py-1 text-xs font-bold tracking-widest uppercase`}
           >
@@ -67,6 +41,23 @@ export function RoleExplainer({ roles }: { roles: RoleContent[] }) {
             <En>{r.title}</En>
           </h2>
           <p className="mt-5 max-w-2xl text-lg">{r.text}</p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <button
+              type="button"
+              onClick={() => openApplication(r.key)}
+              className={`${sticker} ${display} -rotate-1 ${accent[r.key]} px-5 py-3 text-xl whitespace-nowrap sm:px-6 sm:text-2xl hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#FFFFFF]`}
+            >
+              {r.cta}
+            </button>
+            <button
+              type="button"
+              onClick={() => chooseRole(r.key === "brand" ? "creator" : "brand")}
+              className="min-h-11 font-bold underline decoration-[#25F4EE] decoration-4 underline-offset-4 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#25F4EE]"
+            >
+              {r.key === "brand" ? "Creator’ım, bana göre olanı göster" : "Markayım, bana göre olanı göster"}
+            </button>
+          </div>
 
           <div className="mt-10 grid items-start gap-10 lg:grid-cols-[17rem_1fr]">
             <PhoneDemo role={r} />
@@ -107,7 +98,7 @@ export function RoleExplainer({ roles }: { roles: RoleContent[] }) {
               <button
                 type="button"
                 onClick={() => openApplication(r.key)}
-                className={`${sticker} ${display} w-fit -rotate-1 ${accent[r.key]} px-6 py-3 text-2xl hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#FFFFFF]`}
+                className={`${sticker} ${display} w-fit -rotate-1 ${accent[r.key]} px-5 py-3 text-xl whitespace-nowrap sm:px-6 sm:text-2xl hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#FFFFFF]`}
               >
                 {r.cta}
               </button>
