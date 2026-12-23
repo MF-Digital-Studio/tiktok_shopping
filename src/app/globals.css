@@ -65,6 +65,10 @@ body {
 }
 
 @media (max-width: 767px) {
+  /* Mobilde form tam ekran açılır; arkadaki sayfa kaymaz. */
+  html:has(.page-sheet) {
+    overflow: hidden;
+  }
   .page-sheet {
     transform-origin: center top;
     animation-name: page-open-y;
@@ -86,12 +90,12 @@ body {
   to { transform: rotateY(-100deg); }
 }
 @keyframes page-open-y {
-  from { transform: rotateX(100deg); }
-  to { transform: rotateX(0deg); }
+  from { transform: perspective(1800px) rotateX(100deg); }
+  to { transform: perspective(1800px) rotateX(0deg); }
 }
 @keyframes page-close-y {
-  from { transform: rotateX(0deg); }
-  to { transform: rotateX(100deg); }
+  from { transform: perspective(1800px) rotateX(0deg); }
+  to { transform: perspective(1800px) rotateX(100deg); }
 }
 @keyframes page-shade {
   from { opacity: 1; }

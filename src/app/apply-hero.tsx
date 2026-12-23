@@ -26,7 +26,9 @@ export function ApplyHero({
 }: Props) {
   const [choice, setChoice] = useState<FormType | null>(null);
   const [closing, setClosing] = useState(false);
-  const lastTrigger = useRef<HTMLButtonElement | null>(null);
+  const lastTrigger = useRef<HTMLElement | null>(null);
+  // Form açıkken eklenen geçmiş kaydı: telefonun geri tuşu siteden çıkmak yerine formu kapatır.
+  const inHistory = useRef(false);
 
   useEffect(() => {
     if (!closing) return;
@@ -34,16 +36,37 @@ export function ApplyHero({
       setChoice(null);
       setClosing(false);
       // Kapılar `inert` kalktıktan sonra odak geri verilir.
-      window.requestAnimationFrame(() => lastTrigger.current?.focus());
+      window.requestAnimationFrame(() => lastTrigger.current?.focus({ preventScroll: true }));
     }, CLOSE_MS);
     return () => window.clearTimeout(id);
   }, [closing]);
 
   function open(type: FormType, el: HTMLButtonElement | null) {
-    lastTrigger.current = el;
+    lastTrigger.current =
+      el ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    if (!inHistory.current) {
+      window.history.pushState(null, "");
+      inHistory.current = true;
+    }
     setClosing(false);
     setChoice(type);
   }
+
+  function close() {
+    // popstate dinleyicisi kapatmayı başlatır.
+    if (inHistory.current) window.history.back();
+    else setClosing(true);
+  }
+
+  useEffect(() => {
+    function onPop() {
+      if (!inHistory.current) return;
+      inHistory.current = false;
+      setClosing(true);
+    }
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   // Sayfadaki başka bölümlerden (ör. bilgi bölümü, blog yazısı) form açma isteği.
   useEffect(() => {
@@ -63,7 +86,7 @@ export function ApplyHero({
   const locked = choice !== null;
 
   return (
-    <div className="relative flex flex-1 flex-col overflow-hidden [--sh:#010101] [perspective:1800px] md:flex-row">
+    <div className="relative flex flex-1 flex-col overflow-hidden [--sh:#010101] md:flex-row md:[perspective:1800px]">
       <button
         type="button"
         inert={locked}
@@ -138,14 +161,14 @@ export function ApplyHero({
           aria-modal="true"
           aria-label={choice === "brand" ? "Marka başvurusu" : "Creator başvurusu"}
           data-closing={closing}
-          className="page-sheet absolute inset-0 z-20 overflow-y-auto bg-[#FFFFFF] text-[#010101]"
+          className="page-sheet fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-[#FFFFFF] md:absolute md:z-20 md:overscroll-auto text-[#010101]"
           onKeyDown={(e) => {
-            if (e.key === "Escape") setClosing(true);
+            if (e.key === "Escape") close();
           }}
         >
           <div className="relative min-h-full">
             <span aria-hidden="true" className="notebook-rules absolute inset-0" />
-            <NotebookForm type={choice} onClose={() => setClosing(true)} />
+            <NotebookForm type={choice} onClose={close} />
           </div>
         </div>
       )}

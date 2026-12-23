@@ -8,6 +8,7 @@ export type FieldDef = {
   type: "text" | "email";
   placeholder?: string;
   autoComplete?: string;
+  autoCapitalize?: "none" | "words";
   maxLength: number;
 };
 
@@ -23,6 +24,7 @@ const name: FieldDef = {
   label: "Ad soyad",
   type: "text",
   autoComplete: "name",
+  autoCapitalize: "words",
   maxLength: 120,
 };
 
@@ -31,6 +33,7 @@ const email: FieldDef = {
   label: "E-posta",
   type: "email",
   autoComplete: "email",
+  autoCapitalize: "none",
   maxLength: 254,
 };
 
@@ -55,6 +58,7 @@ export const formDefs: Record<FormType, FormDef> = {
         label: "Marka adı",
         type: "text",
         placeholder: "Markanın adı",
+        autoComplete: "organization",
         maxLength: 120,
       },
       market,

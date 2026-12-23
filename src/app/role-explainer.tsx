@@ -14,7 +14,10 @@ const accent: Record<RoleKey, string> = {
 
 function openApplication(type: RoleKey) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  // Mobilde form tam ekran açılır; kullanıcı kapatınca kaldığı yerde kalsın.
+  if (window.matchMedia("(min-width: 768px)").matches) {
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  }
   window.dispatchEvent(new CustomEvent("open-application", { detail: type }));
 }
 

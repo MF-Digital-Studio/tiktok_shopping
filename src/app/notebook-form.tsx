@@ -60,16 +60,18 @@ export function NotebookForm({ type, onClose }: Props) {
 
   useEffect(() => {
     if (state.status === "success") {
+      // Gönder düğmesi aşağıda; onay ekranı baştan görünsün.
+      statusRef.current?.closest("[role=dialog]")?.scrollTo({ top: 0 });
       statusRef.current?.focus({ preventScroll: true });
     }
   }, [state.status]);
 
   return (
-    <div className="relative mx-auto w-full max-w-2xl px-6 py-8 pl-14 md:py-12 md:pl-20 [--sh:#010101]">
+    <div className="relative mx-auto w-full max-w-2xl px-6 pt-4 pb-10 pl-[4.25rem] md:py-12 md:pl-20 [--sh:#010101]">
       <button
         type="button"
         onClick={onClose}
-        className={`${sticker} mb-6 -rotate-2 rounded-full bg-[#FFFFFF] px-3 py-1 text-sm font-bold hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#FE2C55]`}
+        className={`${sticker} sticky top-3 z-10 mb-4 ml-auto block min-h-11 -rotate-2 rounded-full bg-[#FFFFFF] px-4 py-1 text-sm md:static md:mb-6 md:ml-0 md:min-h-0 md:px-3 font-bold hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#FE2C55]`}
       >
         ← {formCopy.back}
       </button>
@@ -138,7 +140,7 @@ export function NotebookForm({ type, onClose }: Props) {
           <button
             type="button"
             onClick={onClose}
-            className={`${sticker} done-rise mt-8 -rotate-1 bg-[#010101] px-4 py-2 text-sm font-bold !text-[#FFFFFF] hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#FE2C55]`}
+            className={`${sticker} done-rise mt-8 min-h-11 -rotate-1 bg-[#010101] px-5 py-2 text-sm font-bold !text-[#FFFFFF] hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#FE2C55]`}
             style={{ animationDelay: "800ms" }}
           >
             {formCopy.close}
@@ -158,14 +160,14 @@ export function NotebookForm({ type, onClose }: Props) {
             <h2
               ref={headingRef}
               tabIndex={-1}
-              className={`${display} ${sticker} inline-block -rotate-1 px-4 py-1 text-3xl shadow-[4px_4px_0_#010101] outline-none md:text-4xl ${accent[type]}`}
+              className={`${display} ${sticker} inline-block -rotate-1 px-3 py-1 text-2xl shadow-[4px_4px_0_#010101] outline-none md:px-4 md:text-4xl ${accent[type]}`}
             >
               {def.title}
             </h2>
             <p className="mt-3 text-sm">{def.intro}</p>
           </div>
 
-          {def.fields.map((field) => (
+          {def.fields.map((field, i) => (
             <label key={field.name} className="block">
               <span className="text-xs font-bold tracking-wider uppercase">
                 {field.label}
@@ -177,8 +179,10 @@ export function NotebookForm({ type, onClose }: Props) {
                 maxLength={field.maxLength}
                 placeholder={field.placeholder}
                 autoComplete={field.autoComplete}
+                autoCapitalize={field.autoCapitalize}
+                enterKeyHint={i === def.fields.length - 1 ? "send" : undefined}
                 defaultValue={state.values?.[field.name]}
-                className="mt-1 block h-11 w-full border-0 border-b-2 border-[#010101]/70 bg-transparent px-1 text-base placeholder:text-[#010101]/45 focus:border-[#FE2C55] focus:bg-[#25F4EE]/40 focus:outline-none"
+                className="mt-1 block h-12 w-full scroll-mt-28 scroll-mb-10 rounded-none border-0 border-b-2 border-[#010101]/70 bg-transparent px-1 text-base placeholder:text-[#010101]/45 focus:border-[#FE2C55] focus:bg-[#25F4EE]/40 focus:outline-none"
               />
             </label>
           ))}
@@ -209,7 +213,7 @@ export function NotebookForm({ type, onClose }: Props) {
               onClick={(e) => {
                 if (pending) e.preventDefault();
               }}
-              className={`${sticker} ${display} -rotate-1 px-6 py-3 text-2xl shadow-[5px_5px_0_#010101] hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#FE2C55] ${accent[type]}`}
+              className={`${sticker} ${display} -rotate-1 px-5 py-3 text-xl whitespace-nowrap shadow-[5px_5px_0_#010101] md:px-6 md:text-2xl hover:rotate-0 focus-visible:rotate-0 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#FE2C55] ${accent[type]}`}
             >
               {pending ? formCopy.sending : formCopy.submit}
             </button>
