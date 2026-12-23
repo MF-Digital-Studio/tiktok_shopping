@@ -265,6 +265,6 @@ export const footer = {
   title: ["Markan mı var,", "kitlen mi?"],
   brandCta: "Marka olarak başvur",
   creatorCta: "Creator olarak başvur",
-  domain: "tiktokshopbasvuru.com",
+  domain: "tiktokshopajans.com",
   note: "Bağımsız bir ajans sitesidir, TikTok’un resmî sitesi değildir.",
 };
