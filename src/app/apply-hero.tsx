@@ -68,6 +68,20 @@ export function ApplyHero({
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
+  // Zaten ana sayfadayken logo bağlantısı bir şey değiştirmez; form açıksa onu kapatır.
+  const isOpen = choice !== null;
+  useEffect(() => {
+    if (!isOpen) return;
+    function onClick(e: MouseEvent) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!(e.target instanceof Element) || !e.target.closest("a[href='/']")) return;
+      e.preventDefault();
+      close();
+    }
+    window.addEventListener("click", onClick, true);
+    return () => window.removeEventListener("click", onClick, true);
+  }, [isOpen]);
+
   // Sayfadaki başka bölümlerden (ör. bilgi bölümü, blog yazısı) form açma isteği.
   useEffect(() => {
     const isType = (v: unknown): v is FormType => v === "brand" || v === "creator";
