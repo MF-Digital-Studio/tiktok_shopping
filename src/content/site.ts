@@ -243,10 +243,6 @@ export const faq = {
       a: "Creator, ürün bağlantısı içeren video veya canlı yayın üzerinden gerçekleşen uygun satışlardan komisyon kazanabilir. Oran ve koşullar ürüne ve kampanyaya göre değişir.",
     },
     {
-      q: "TikTok Shop Türkiye’de kullanılabiliyor mu?",
-      a: "Aralık 2026 itibarıyla Türkiye, TikTok Shop’un satıcı kaydı açtığı ülkeler arasında yer almıyor. Mağaza, desteklenen pazarlarda ve o pazarın koşullarına göre açılıyor. Liste zamanla değişebilir, güncel durumu TikTok Shop’un kendi satıcı sayfasından kontrol edebilirsin.",
-    },
-    {
       q: "Affiliate creator olmak için kaç takipçi gerekir?",
       a: "Sınır pazara göre değişir. TikTok Shop’un ABD kurallarında affiliate creator için en az 1.000 takipçi isteniyor. Başvurmadan önce kendi pazarının güncel koşullarına bak.",
     },
