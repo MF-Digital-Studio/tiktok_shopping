@@ -4,6 +4,7 @@ import { tiktokSans } from "../../fonts";
 import { blog } from "@/content/site";
 import { En } from "../../en";
 import { SiteFooter, SiteHeader } from "../../chrome";
+import { PostArt } from "../../post-art";
 import { PostCard } from "../../post-card";
 import { openGraph } from "@/lib/seo";
 import { JsonLd } from "@/lib/json-ld";
@@ -79,17 +80,25 @@ export default async function BlogPost({ params }: Props) {
             ← Tüm rehberler
           </Link>
 
-          <p
-            className={`${sticker} mb-5 block w-fit -rotate-2 rounded-full ${accent} px-3 py-1 text-xs font-bold tracking-widest uppercase [--sh:#FFFFFF]`}
-          >
-            {post.tag}
-          </p>
-          <h1
-            className={`${display} text-[clamp(2.4rem,7vw,4.5rem)] leading-[1.02]`}
-          >
-            <En>{post.title}</En>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg">{post.text}</p>
+          <div className="grid items-center gap-8 md:grid-cols-[1fr_17rem]">
+            <div>
+              <p
+                className={`${sticker} mb-5 block w-fit -rotate-2 rounded-full ${accent} px-3 py-1 text-xs font-bold tracking-widest uppercase [--sh:#FFFFFF]`}
+              >
+                {post.tag}
+              </p>
+              <h1
+                className={`${display} text-[clamp(2.4rem,6vw,3.5rem)] leading-[1.02]`}
+              >
+                <En>{post.title}</En>
+              </h1>
+              <p className="mt-6 max-w-xl text-lg">{post.text}</p>
+            </div>
+            <PostArt
+              slug={post.slug}
+              className={`${sticker} mr-2 rotate-2 border-[#FFFFFF] [--sh:#FFFFFF]`}
+            />
+          </div>
 
           <div
             className={`${sticker} mt-10 bg-[#FFFFFF] p-6 shadow-[8px_8px_0_#FE2C55] md:p-10`}

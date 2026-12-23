@@ -2,6 +2,7 @@ import Link from "next/link";
 import { blog, brand, footer } from "@/content/site";
 import { CookieSettingsLink } from "./consent";
 import { En } from "./en";
+import { ApplyBar } from "./apply-bar";
 import { display, dots, sticker } from "./ui";
 
 const navLink =
@@ -91,6 +92,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
+      <ApplyBar />
     </footer>
   );
 }

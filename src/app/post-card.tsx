@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { BlogPost } from "@/content/site";
+import { PostArt } from "./post-art";
 import { sticker, stickerHover } from "./ui";
 
 const tagColor: Record<string, string> = {
@@ -17,6 +18,7 @@ export function PostCard({ post, index }: { post: BlogPost; index: number }) {
       href={`/blog/${post.slug}`}
       className={`${sticker} ${stickerHover} block bg-[#FFFFFF] p-5 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#25F4EE] ${tilt[index % 3]} ${shadow[index % 3]}`}
     >
+      <PostArt slug={post.slug} className="-mx-5 -mt-5 mb-5 border-b-2 border-[#010101]" />
       <span
         className={`inline-block rounded-full border-2 border-[#010101] px-3 py-0.5 text-xs font-bold ${tagColor[post.tag] ?? "bg-[#FFFFFF]"}`}
       >

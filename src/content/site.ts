@@ -161,11 +161,11 @@ export const blog = {
       sections: [
         {
           heading: "Kitlenin sorusuyla başla",
-          text: "Bir ürünü seçerken kendine şu soruyu sor: Takipçim bunu görse ilk olarak neyi merak eder? Termos için cevap sızdırmazlık olabilir. Bu sana hem videonun ilk cümlesini hem de kamerada göstereceğin denemeyi verir. Numune sunulan ürünlerde markadan denemek için numune isteyebilirsin.",
+          text: "Bir ürünü seçerken kendine şu soruyu sor: Takipçim bunu görse ilk olarak neyi merak eder? Bir cilt serumu için cevap dokusu olabilir: Yapış yapış kalıyor mu, ne kadar sürede emiliyor? Bu sana hem videonun ilk cümlesini hem de kamerada göstereceğin denemeyi verir. Numune sunulan ürünlerde markadan denemek için numune isteyebilirsin.",
         },
         {
           heading: "Ürün bağlantısını kontrol et",
-          text: "Çektiğin ürünün modeli, hacmi ve rengi ile bağladığın ürünün eşleşmesine dikkat et. Videoda kullandığın modeli açıkça söyle. İş birliğini izleyicinin anlayacağı şekilde belirt ve yalnızca kendi deneyiminle veya ürün bilgisiyle destekleyebildiğin özellikleri anlat.",
+          text: "Çektiğin ürünün adı, hacmi ve çeşidi ile bağladığın ürünün eşleşmesine dikkat et. Aynı serinin iki serumu birbirine çok benzeyebilir, videoda hangisini kullandığını açıkça söyle. İş birliğini izleyicinin anlayacağı şekilde belirt ve yalnızca kendi deneyiminle veya ürün bilgisiyle destekleyebildiğin özellikleri anlat.",
         },
         {
           heading: "Komisyon hangi aşamada oluşur?",
@@ -177,7 +177,7 @@ export const blog = {
         },
         {
           heading: "Sık yapılan hatalar",
-          text: "Ürünü denemeden “kesinlikle sızdırmaz” gibi kesin ifadeler kullanmak, markanın vermediği garantileri anlatmak, iş birliğini belirtmemek ve videoda gösterilen modelden farklı bir ürünü bağlamak en sık yapılan hatalardır. Bunlar hem izleyicinin güvenini hem de iş birliğinin devamını zedeler.",
+          text: "Ürünü denemeden “lekeleri kesin geçirir” gibi kesin ifadeler kullanmak, markanın vermediği garantileri anlatmak, iş birliğini belirtmemek ve videoda gösterilenden farklı bir ürünü bağlamak en sık yapılan hatalardır. Bunlar hem izleyicinin güvenini hem de iş birliğinin devamını zedeler.",
         },
       ],
       source: "TikTok Shop — Creator programı",
@@ -191,11 +191,11 @@ export const blog = {
       sections: [
         {
           heading: "Açılışta bir soru seç",
-          text: "“Bu termosu dizüstü bilgisayarımla aynı çantaya koyar mıydım?” gibi somut bir soruyla aç. Kameranın kapağı ve tezgâhı birlikte gördüğünden emin ol. Ürünün hacmini söyle ve izleyicinin hangi modelin gösterildiğini anlayabilmesi için ürün bağlantısını kontrol et.",
+          text: "“Bu el doğrayıcısı bir soğanı kaç çekişte doğrar?” gibi somut bir soruyla aç. Kameranın hazneyi ve tezgâhı birlikte gördüğünden emin ol. Ürünün hacmini söyle ve izleyicinin hangi modelin gösterildiğini anlayabilmesi için ürün bağlantısını kontrol et.",
         },
         {
           heading: "Denemeyi görünür kıl",
-          text: "Termosu kapatıp kuru bir peçetenin üzerinde ters çevir. Kamerayı aceleyle uzaklaştırmadan sonucu göster. Canlı yayının avantajı burada ortaya çıkar: Bir izleyici kapağın tek elle açılıp açılmadığını sorarsa aynı üründe hemen deneyebilirsin.",
+          text: "Soğanı hazneye koy, kapağı kapat ve çekişleri yüksek sesle say. Sonra kapağı aç ve kamerayı aceleyle uzaklaştırmadan sonucu göster. Canlı yayının avantajı burada ortaya çıkar: Bir izleyici havucu da doğrayıp doğramadığını sorarsa aynı üründe hemen deneyebilirsin.",
         },
         {
           heading: "Yayına sonradan gelenleri dahil et",
